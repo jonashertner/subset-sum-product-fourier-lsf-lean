@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or companion manuscript, please cite it as below."
+type: software
+title: "Beyond Binary Subset Sum: Exact-Certified Fourier Locality-Sensitive Filtering for Subset Product, q-Ary Optimization, Lean 4, and Mahler Barriers"
+version: "1.0.3"
+date-released: "2026-12-07"
+license: Apache-2.0
+repository-code: "https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean"
+authors:
+  - family-names: "Hertner"
+    given-names: "Jonas"
+    affiliation: "Independent researcher, Zurich, Switzerland"
+    email: "jonashertner@pm.me"
+keywords:
+  - "Subset Sum"
+  - "Subset Product"
+  - "Fourier locality-sensitive filtering"
+  - "q-ary Subset Sum"
+  - "Equal-Subset-Sum"
+  - "k-Way Number Partitioning"
+  - "Mahler measure"
+  - "Lean 4 formalization"

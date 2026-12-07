@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "title": "subset-sum-product-fourier-lsf-lean (v1.0.3): Lean 4.36.0 Formalization, Exact-Fraction Certifiers, and Companion Manuscript for Fourier-LSF Beyond Binary Subset Sum",
+  "creators": [
+    {
+      "name": "Hertner, Jonas",
+      "affiliation": "Independent researcher, Zurich, Switzerland"
+    }
+  ],
+  "description": "End-to-end Lean 4.36.0 formalization (27 modules, 26,790 LOC, 8/8 CI gates, zero sorry/native_decide, strictly [propext, Classical.choice, Quot.sound]), 100% exact fractions.Fraction / 80-bit dyadic-integer certificate suites, and camera-ready 33-page manuscript developing Fourier locality-sensitive filtering beyond single-coordinate binary Subset Sum: O_c(2^{0.48885 n}) Lean-verified Subset Sum and factoring-free Exact Subset Product, asymmetric degree-12 d-dimensional optimization, correlated slack Knapsack, O(n log n) randomness collapse, native q-ary Fourier-LSF through q = 5, Equal-Subset-Sum, and complete Sanov, derandomization, pair-heavy, Smyth, and all-k >= 3 Mahler-measure barriers. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "Subset Sum",
+    "Subset Product",
+    "Fourier locality-sensitive filtering",
+    "q-ary Subset Sum",
+    "Equal-Subset-Sum",
+    "k-Way Number Partitioning",
+    "Mahler measure",
+    "Lean 4 formalization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
