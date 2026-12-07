@@ -5,16 +5,22 @@
 \fi
 \documentclass[11pt,letterpaper]{article}
 
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{microtype}
 \usepackage{hyperref}
 
+\numberwithin{equation}{section}
 \emergencystretch=2em
 \let\origunderscore\_
 \renewcommand{\_}{\origunderscore\penalty0\hspace{0pt}}
+\def\UrlBreaks{\do\/\do-\do:\do_\do.}
+\newcommand{\code}[1]{\textnormal{\ttfamily\small #1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \hypersetup{
@@ -54,7 +60,9 @@
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\poly}{\operatorname{poly}}
 
-\title{\textbf{Beyond Binary Subset Sum: Exact-Certified Fourier Locality-Sensitive Filtering for Subset Product, Multidimensional and $q$-Ary Optimization, Exponential Randomness Collapse, End-to-End Lean~4 Verification, and Mahler-Measure Barriers}}
+\title{\textbf{Beyond Binary Subset Sum: Exact-Certified Fourier\\
+Locality-Sensitive Filtering for Subset Product,\\
+$q$-Ary Optimization, Lean~4, and Mahler Barriers}}
 
 \author{Jonas Hertner}
 \date{7~December~2026}
@@ -64,19 +72,11 @@
 \maketitle
 
 \begin{abstract}
-The Fourier locality-sensitive filtering (Fourier-LSF) framework introduced in OpenAI~[138] broke the fifty-year $2^{n/2}$ meet-in-the-middle barrier for worst-case binary Subset Sum in $O_c(2^{0.48996 n})$ time, triggering rapid frontier advances for single-coordinate binary Subset Sum by Kapila ($O_c(2^{0.4877 n})$), Voitle ($O_c(2^{0.48758 n})$), and Liu (deterministic space $O(2^{0.18103 n})$). This paper develops the theory, algorithms, machine-checked verification, and information-theoretic boundaries of Fourier-LSF \emph{beyond} single-coordinate binary Subset Sum. We establish six verified contributions:
-
-\begin{enumerate}[leftmargin=*,nosep,topsep=3pt]
-  \item \textbf{End-to-End Lean~4.36.0 Formalization (\texttt{\small pr5\_subset\_sum\_product\_0488}):} A 27-module, 26{,}790-LOC pure-kernel formalization (standard axioms \texttt{\small [propext, Classical.choice, Quot.sound]}, zero \texttt{sorry} or \texttt{native\_decide}) of the noncomputable functional specifications and coin-dependent arithmetic and data-structure work meters (with hard budget cutoffs) for randomized $O_c(2^{0.48885 n})$ worst-case Subset Sum and factoring-free Exact Subset Product, together with a formalized Sanov barrier ($\tau \ge 0.4798$).
-  \item \textbf{Asymmetric Zero-Alias $d$-Dimensional Optimization and Self-Contained Subset Product:} Replacing even filters with exact-\texttt{Fraction}-certified asymmetric ($\cos + \sin$, degree-12) filters yields $O(2^{0.47365 n})$ at capacity $2^{0.500 n}$, stays strictly below $2^{0.5 n}$ up to $W \le 2^{0.53075 n}$ ($O(2^{0.49996 n})$), and achieves $O(2^{0.38508 n})$ at $2^{0.400 n}$ and $O(2^{0.29268 n})$ at $2^{0.300 n}$. Via a zero-carry $d$-dimensional coordinate-split digit engine, all exponents transfer verbatim to constant-dimension Interval Subset Sum, Multidimensional 0-1 Knapsack, Exact Number Partitioning, and Exact $k$-Cardinality Max-Subset-Sum (with $P_2 = O(n)$ adding zero exponent overhead). Combining cyclic CRT $\ZZ/((P-1)S_{\mathrm{mod}})\ZZ$ with minimal-clearance multiplicative discrepancy $P_L P_R = t \prod_{i \in M \cap F} a_i$ yields a self-contained factoring-free Exact Subset Product algorithm in $O_c(2^{0.48882 n})$ time.
-  \item \textbf{Correlated Arbitrary-Bit Slack Knapsack and Exponential Randomness Collapse:} We certify \texttt{Cert~D2-Slack} in $O_c(2^{0.49925 n}) < 2^{0.5 n}$ time for strongly correlated 0-1 Knapsack $v_i = p w_i + d_i$ with $W \le 2^{0.500 n}$ and arbitrary $n^c$-bit slack $d_i$ satisfying $|\Sigma(d)| \le 2^{0.0130 n}$ (using per-$y$ certified collision-free primes $P_2^{(y)}$ and $R = \lceil 0.05 n \rceil$ fixed-$u$ median boosting). Moreover, deterministic $2^{O(\sqrt{n})}$-time block tables, Shoup-irreducible $\FF_{2^{m_\pi}}$ affine match sampling with one shared $4n$-bit seed, Trace-Weil phases at $\eps = 2^{-2.0 n}$ over a deterministic prime $q \in [n^3, 2n^3]$, and single-draw $N_0 = n^3$ MVV weights collapse total randomness of all zero-alias bounded-sum algorithms from $O(n 2^{0.474 n})$ bits down to $O(n \log n)$ bits.
-  \item \textbf{Native $q$-Ary Fourier-LSF Beyond $\{0,1\}^n$:} Exploiting the zero Mahler measure of the $q$-ary Dirichlet kernel $F_q(x) = \sum_{j=0}^{q-1} e^{ijx}$, an exact $O(y^2)$ Parseval strip enclosure for arbitrary $\|f\|_2$, and a 5-line zero-histogram difference-representation Section~5 alias extractor, we beat $q^{n/2}$ on all arbitrary $n^c$-bit inputs through $q = 5$: $O_c(1.71368^n)$ for $q = 3$ (giving the first worst-case $< 3^{n/2}$ algorithm for non-zero-target signed Subset Sum), $O_c(1.96489^n)$ for $q = 4$ (strictly beating $2n$-bit reduction to Voitle's $0.48758 n$ binary algorithm, $1.96585^n$), and $O_c(2.18245^n)$ for $q = 5$. For Equal-Subset-Sum ($t = 0$), bounded-sum instances run in $O(1.66942^n)$ ($\sum |a_i| \le \frac{1}{2} 3^{n/2}$) and $O(1.69578^n)$ ($W \le 2^{0.820 n}$), beating Yamano--Shibuya's $1.6994^n$ in bounded-sum regimes while arbitrary-bit $t = 0$ remains $O_c(1.71368^n) > 1.6994^n$.
-  \item \textbf{Complete Structural, Derandomization, and Mahler-Measure Barriers:} We prove the universal $K$-way Sanov floor ($\tau \ge 0.463425$ at $\eta = 0.500$, $\eta_{\max} = 0.545285$, and $\tau \ge 0.479859$ along $\eta = 1 - \tau$), the closed-form $K = 2$ uniqueness $W_K$ Gaussian theorem, exact quotient Fourier collapse, five unconditional derandomization barriers, the $P_{\mathrm{pair\text{-}heavy}}$ arbitrary-bit Max-Subset-Sum barrier, a complete 3-element integer alphabet dichotomy via Smyth (1971) ($\theta_0^4 > 3 \implies m_0 > 0.81137 > \frac{1}{2}\log_2 3$), and the unconditional bound $m_0^{(k)} > \frac{1}{2}\log_2 k$ for \emph{every} $k \ge 3$ in $k$-Way Number Partitioning.
-  \item \textbf{Strict Verification Hygiene and Honest Scope Disclosures:} Every runtime exponent and analytic barrier is backed either by machine-checked Lean~4.36.0 proofs or by 100\% exact \texttt{fractions.Fraction} / 80-bit dyadic-integer certificates with zero floating-point assertions, alongside explicit bit-length ($O_c$) and asymptotic threshold disclosures ($n_0 \ge 2.458 \times 10^{26}$ in Lean~4).
-\end{enumerate}
+Fourier locality-sensitive filtering (Fourier-LSF) broke the $2^{n/2}$ barrier for binary Subset Sum in $O_c(2^{0.48996 n})$ time (OpenAI~[138]), followed by binary advances by Kapila ($0.4877 n$), Voitle ($0.48758 n$), and Liu (space $2^{0.18103 n}$). We advance Fourier-LSF \emph{beyond} binary Subset Sum on five fronts: (1)~An end-to-end Lean~4.36.0 formalization (27~modules, 26{,}790~LOC, standard axioms only, \texttt{v1.0.0} at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) of the functional specifications and work meters for randomized $O_c(2^{0.48885 n})$ Subset Sum and factoring-free Exact Subset Product, plus a formalized Sanov barrier ($\tau \ge 0.4798$). (2)~Exact-\texttt{Fraction}-certified asymmetric filters and a zero-carry $d$-dim coordinate-split engine solving $d$-dim Interval Subset Sum, Multidimensional 0-1 Knapsack, Number Partitioning, and $k$-Cardinality Max-Subset-Sum in $O(2^{0.47365 n})$ at $2^{0.5 n}$ and $O(2^{0.49996 n})$ up to $2^{0.53075 n}$, plus self-contained factoring-free Subset Product in $O_c(2^{0.48882 n})$. (3)~Correlated 0-1 Knapsack ($v_i = p w_i + d_i$, $n^c$-bit $p, d_i$, $W \le 2^{0.5 n}$, $|\Sigma(d)| \le 2^{0.0130 n}$) in $O_c(2^{0.49925 n})$, and randomness collapse for zero-alias bounded-sum algorithms to $O(n \log n)$ bits. (4)~An exact $O(y^2)$ Parseval strip enclosure and zero-histogram alias extractor beating $q^{n/2}$ on all $n^c$-bit $q$-ary Subset Sum ($q=3$: $O_c(1.71369^n)$, including $t \neq 0$ signed Subset Sum; $q=4$: $O_c(1.96490^n)$, beating $2n$-bit Voitle; $q=5$: $O_c(2.18246^n)$), plus $O(1.66943^n)$ and $O(1.69579^n)$ for bounded-sum Equal-Subset-Sum. (5)~Universal $K$-way Sanov, $K = 2$ uniqueness, derandomization, $P_{\mathrm{pair\text{-}heavy}}$, Smyth 3-element dichotomy, and all-$k \ge 3$ $k$-Way Partitioning Mahler barriers ($m_0^{(k)} > \frac{1}{2}\log_2 k$).
 \end{abstract}
 
-\tableofcontents
+\noindent\textbf{2020 Mathematics Subject Classification.} 68Q25, 68W20, 68W40, 11Y16, 11R06, 68V20.\\
+\noindent\textbf{Keywords.} Subset Sum, Subset Product, Fourier locality-sensitive filtering, $q$-ary Subset Sum, Equal-Subset-Sum, $k$-Way Number Partitioning, Mahler measure, Lean~4 formalization.
 
 % ============================================================================
 \section{Introduction and Honest Positioning}
@@ -89,7 +89,7 @@ Immediately following~\cite{OpenAI138}, single-coordinate worst-case binary Subs
 
 This paper does \emph{not} claim to beat Voitle's $0.48758 n$ for generic single-coordinate binary Subset Sum, nor Yamano and Shibuya's $1.6994^n$ for arbitrary-bit $t = 0$ Equal-Subset-Sum. Indeed, our barrier theorems quantify precisely why filter design alone cannot push generic binary Subset Sum past $\approx 0.48755 n$ (or past $0.479859 n$ under any explicit-alias scheme), and why arbitrary-bit $t = 0$ Equal-Subset-Sum sits below the $q = 3$ Fourier-LSF + alias floor ($1.70761^n$). Instead, we establish what Fourier-LSF \emph{can} and \emph{cannot} achieve across six foundational directions beyond single-coordinate binary Subset Sum:
 \begin{enumerate}[leftmargin=*,nosep,topsep=3pt]
-  \item \emph{Can worst-case sub-$2^{n/2}$ Subset Sum and factoring-free Exact Subset Product be formally verified end-to-end in a proof assistant with zero unverified axioms?} (Yes: Section~\ref{sec:lean}, 27 Lean~4.36.0 modules, 26{,}790~LOC, $O_c(2^{0.48885 n})$, with transparent functional-specification and work-meter semantics.)
+  \item \emph{Can worst-case sub-$2^{n/2}$ Subset Sum and factoring-free Exact Subset Product be formally verified end-to-end in a proof assistant with zero unverified axioms?} (Yes: Section~\ref{sec:lean}, 27 Lean~4.36.0 modules, 26{,}790~LOC, $O_c(2^{0.48885 n})$, with transparent functional-specification and work-meter semantics, publicly released at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}, tag \code{v1.0.0}.)
   \item \emph{What is the optimal zero-alias Fourier-LSF frontier $\tau^*(\eta)$, and how far beyond $2^{0.5 n}$ can we solve constant-dimension optimization (Multidimensional 0-1 Knapsack, Interval Subset Sum, Exact Number Partitioning, $k$-Cardinality Max-Subset-Sum) and factoring-free Exact Subset Product?} (Sections~\ref{sec:asym-ddim} and~\ref{sec:product-knapsack}: exact-certified asymmetric filters reach $O(2^{0.47365 n})$ at $\eta = 0.500$, stay $< 2^{0.5 n}$ up to $\eta = 0.53075$, and solve self-contained factoring-free Exact Subset Product in $O_c(2^{0.48882 n})$.)
   \item \emph{Can we handle strongly correlated 0-1 Knapsack with arbitrary $n^c$-bit profit slacks $d_i$ and structured arbitrary-bit Max-Subset-Sum below $2^{0.5 n}$?} (Section~\ref{sec:product-knapsack}: \texttt{Cert~D2-Slack} achieves $O_c(2^{0.49925 n})$ for $|\Sigma(d)| \le 2^{0.0130 n}$, while the explicit $P_{\mathrm{pair\text{-}heavy}}$ adversary obstructs unrestricted arbitrary-bit Max-Subset-Sum.)
   \item \emph{Does Fourier-LSF extend natively beyond $\{0,1\}^n$ to $q$-ary Subset Sum, non-zero-target signed Subset Sum, and Equal-Subset-Sum?} (Section~\ref{sec:qary}: yes, beating $q^{n/2}$ for all arbitrary $n^c$-bit inputs through $q = 5$, beating $2n$-bit Voitle reduction at $q = 4$, giving the first $< 3^{n/2}$ worst-case algorithm for $t \neq 0$ signed Subset Sum, and beating Yamano--Shibuya's $1.6994^n$ for bounded-sum Equal-Subset-Sum up to $W \le 2^{0.820 n}$.)
@@ -104,7 +104,7 @@ Table~\ref{tab:master} summarizes all principal theorems of this paper, distingu
 
 \begin{table}[htbp]
 \centering
-\caption{Master summary of verified algorithmic theorems and obstruction barriers in Paper~B. Here $O_c(\cdot)$ denotes complexity for $b \le n^c$-bit inputs (with constant factors depending on $c$); $O(\cdot)$ on bounded-sum regimes requires no bit-length parameter beyond capacity $W$. All exact-\texttt{Fraction} certificates use zero floating-point assertions. Lean~4.36.0 work bounds hold for all $n \ge 500$, while correctness holds asymptotically for $n \ge n_0$ (with $n_0 \ge 2.458 \times 10^{26}$ from $B = 10^8$ block discretization).}
+\caption{Master summary of verified algorithmic theorems and obstruction barriers in this work. Here $O_c(\cdot)$ denotes complexity for $b \le n^c$-bit inputs (with constant factors depending on $c$); $O(\cdot)$ on bounded-sum regimes requires no bit-length parameter beyond capacity $W$. All exact-\texttt{Fraction} certificates use zero floating-point assertions. Lean~4.36.0 work bounds hold for all $n \ge 500$, while correctness holds asymptotically for $n \ge n_0$ (with $n_0 \ge 2.458 \times 10^{26}$ from $B = 10^8$ block discretization). All exponential bases $b^n$ are rounded strictly upward ($b > 2^\tau$).}
 \label{tab:master}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -116,9 +116,9 @@ Table~\ref{tab:master} summarizes all principal theorems of this paper, distingu
 Worst-case binary Subset Sum \& factoring-free Exact Subset Product & $O_c(2^{0.48885 n})$, prob $\ge 5/6$, work $\forall n \ge 500$ & \textbf{Lean~4.36.0} (27~mod, 26{,}790~LOC) & Thms.~\ref{thm:lean-ss}, \ref{thm:lean-sp}; functional spec + work meter \\
 Self-contained factoring-free Exact Subset Product & $O_c(2^{0.48882 n})$, zero factoring of $a_i, t$ & Exact \texttt{Fraction} (\texttt{GS-GEN}) & Thm.~\ref{thm:subset-product}; no unverified black-box transfer \\
 Uncorrelated $d$-dim Interval SS, Multidim Knapsack, Partitioning, $k$-Card Max-SS & $O(2^{0.47365 n})$ ($\eta = 0.500$); $O(2^{0.49996 n})$ ($\eta = 0.53075$); $O(2^{0.38508 n})$ ($\eta = 0.400$); $O(2^{0.29268 n})$ ($\eta = 0.300$) & Exact \texttt{Fraction} (\texttt{GS-500}, \texttt{GS-CAP}, \texttt{GS-400}, \texttt{GS-300}) & Thms.~\ref{thm:asym-lsf}, \ref{thm:ddim-corollaries}; $d = O(1)$, exact $1/S^2$ \& coordinate-split \\
-Correlated arbitrary-bit slack 0-1 Knapsack ($v_i = p w_i + d_i$) & $O_c(2^{0.49925 n}) < 2^{0.5 n}$ for $W \le 2^{0.5 n}$, $|\Sigma(d)| \le 2^{0.0130 n}$ & Exact \texttt{Fraction} (\texttt{D2-Slack}) & Thm.~\ref{thm:d2-slack}; per-$y$ fresh $P_2^{(y)}$ + $R = \lceil 0.05 n \rceil$ median \\
-All-inputs $q$-ary Subset Sum ($q = 3, 4, 5$) \& $t \neq 0$ Signed SS & $q=3$: $O_c(1.71368^n)$; $q=4$: $O_c(1.96489^n)$; $q=5$: $O_c(2.18245^n)$ & Exact \texttt{Fraction} (\texttt{Q3/Q4/Q5-GEN}) & Thm.~\ref{thm:qary-all}; $q=4$ beats $2n$-bit Voitle ($1.96585^n$) \\
-Bounded-sum $q$-ary Knapsack \& Equal-Subset-Sum ($t = 0$) & $q=3$: $O(1.66942^n)$ ($\eta = 0.79250$), $O(1.69578^n)$ ($W \le 2^{0.820 n}$); $q=4$: $O(1.89467^n)$ ($\eta = 1.00005$) & Exact \texttt{Fraction} (\texttt{Q3/Q4-HALF}, \texttt{Q3-BEAT-YS}, \texttt{Q3/Q4-CAP}) & Thm.~\ref{thm:qary-bounded}, Cor.~\ref{cor:equal-ss}; beats $1.6994^n$ for bounded sum; arb-bit $t=0$ is $1.71368^n$ \\
+Correlated arbitrary-bit slack 0-1 Knapsack ($v_i = p w_i + d_i$, $n^c$-bit $p, d_i$) & $O_c(2^{0.49925 n}) < 2^{0.5 n}$ for $W \le 2^{0.5 n}$, $|\Sigma(d)| \le 2^{0.0130 n}$ & Exact \texttt{Fraction} (\texttt{D2-Slack}) & Thm.~\ref{thm:d2-slack}; per-$y$ fresh $P_2^{(y)}$ + $R = \lceil 0.05 n \rceil$ median \\
+All-inputs $q$-ary Subset Sum ($q = 3, 4, 5$) \& $t \neq 0$ Signed SS & $q=3$: $O_c(1.71369^n)$; $q=4$: $O_c(1.96490^n)$; $q=5$: $O_c(2.18246^n)$ & Exact \texttt{Fraction} (\texttt{Q3/Q4/Q5-GEN}) & Thm.~\ref{thm:qary-all}; $q=4$ beats $2n$-bit Voitle ($1.96585^n$) \\
+Bounded-sum $q$-ary Knapsack \& Equal-Subset-Sum ($t = 0$) & $q=3$: $O(1.66943^n)$ ($\eta = 0.79250$), $O(1.69579^n)$ ($W \le 2^{0.820 n}$); $q=4$: $O(1.89468^n)$ ($\eta = 1.00005$) & Exact \texttt{Fraction} (\texttt{Q3/Q4-HALF}, \texttt{Q3-BEAT-YS}, \texttt{Q3/Q4-CAP}) & Thm.~\ref{thm:qary-bounded}, Cor.~\ref{cor:equal-ss}; beats $1.6994^n$ for bounded sum; arb-bit $t=0$ is $1.71369^n$ \\
 Randomness collapse for zero-alias bounded-sum Fourier-LSF & $O(n 2^{0.474 n}) \to O(n \log n)$ bits; $0$ bits for block tables & Analytic proof + finite verification & Thm.~\ref{thm:randomness-collapse}; $\FF_{2^{m_\pi}}$ + Trace-Weil $\eps = 2^{-2.0 n}$ + $N_0 = n^3$ \\
 Universal $K$-way Sanov floor \& explicit-alias barrier & $\tau \ge 0.463425$ ($\eta = 0.5$); $\eta_{\max} = 0.545285$; $\tau \ge 0.479859$ ($\eta \ge 1-\tau$) & \textbf{Lean~4.36.0} ($\ge 0.4798$) + analytic & Thm.~\ref{thm:kway-sanov}, Thm.~\ref{thm:lean-sanov}; all $K \ge 2$, $M = \infty$ \\
 $K = 2$ uniqueness $W_K$ theorem, quotient collapse, 5 derand \& $P_{\mathrm{pair\text{-}heavy}}$ barriers & $(K^2 - 2K)/2 = 0 \iff K = 2$; $K = k_1 Q + k_2$; $\|M\|_p > 1$; $N(T_p) \ge 2^{0.51 n}$ & Exact algebraic + Python audit & Thms.~\ref{thm:derand-barriers}, \ref{thm:pair-heavy}, \ref{thm:k2-unique}, \ref{thm:quotient-collapse} \\
@@ -144,7 +144,7 @@ For a Laurent polynomial or trigonometric character $F$ on $\TT^r$, its (multipl
 The factor of $2$ between $m_0(F)$ and $\log_2 M(F)$ is exact and critical throughout Section~\ref{sec:barriers}, because the second-moment LSF variance integrates $|F|^2$.
 
 % ============================================================================
-\section{Asymmetric Fourier-LSF, $O(y^2)$ Parseval Strip Certification, and $d$-Dimensional Coordinate-Split Filtering}
+\section{Asymmetric Fourier-LSF, \texorpdfstring{$O(y^2)$}{O(y\^{}2)} Parseval Strip Certification, and \texorpdfstring{$d$}{d}-Dimensional Coordinate-Split Filtering}
 \label{sec:asym-ddim}
 % ============================================================================
 
@@ -190,7 +190,7 @@ We trace the exact dependence on evenness and rounding loss in~\cite[Equations~(
 For $\eta \ge 0.500$, all our binary and $q$-ary certificates have $\max(3c_1, c_2(4a + 3)) < 30$, matching~\cite{OpenAI138}'s $48\epsilon$ verbatim. At smaller capacities ($\eta = 0.400$ and $\eta = 0.300$), optimal moment multipliers grow ($c_1 = 13.73$ for \texttt{GS-400}, $c_1 = 21.30$ for \texttt{GS-300}), giving $L_{\mathrm{round}} = 42.90 < 45$ ($63\epsilon$) and $L_{\mathrm{round}} = 65.76 < 68$ ($86\epsilon$). Explicitly stating Theorem~\ref{thm:asym-lsf} with parameterized $L_{\mathrm{round}}$ avoids any black-box mismatch with~\cite{OpenAI138}'s fixed $30$.
 \end{remark}
 
-\subsection{Asymmetric Complex-Strip Enclosure, Exact $O(y^2)$ Parseval Variation, and H\"older Convexity}
+\subsection{Asymmetric Complex-Strip Enclosure, Exact \texorpdfstring{$O(y^2)$}{O(y\^{}2)} Parseval Variation, and H\"older Convexity}
 \label{subsec:parseval-strip}
 
 To certify \eqref{eq:lsf-moment-cond} in 100\% exact rational interval arithmetic (\texttt{fractions.Fraction} plus 80-bit dyadic-integer inner convolution) via the periodic trapezoidal error bound $|E_N(h)| \le \frac{2 M(y_s)}{e^{N y_s} - 1}$ for functions holomorphic on $|\operatorname{Im} z| \le y_s$, we prove three clean analytic lemmas that hold \emph{without} even symmetry and \emph{without} requiring $|Q(z) - 1| < 1$.
@@ -303,7 +303,7 @@ Dropping even symmetry yields strict improvements at every capacity: compared wi
 As we prove in Theorem~\ref{thm:kway-sanov}, no $K$-way LSF scheme ($K \ge 2$, $M = \infty$) can beat the universal Sanov floor $\tau_{\mathrm{Sanov}}(0.500) = 0.463425$ or $\eta_{\mathrm{Sanov},\max} = 0.545285$. Why does our optimal 2-way filter sit at $\tau^*(0.500) \approx 0.473615$ and $\eta_{\max} \approx 0.530841$? Because any 2-way product filter incurs non-zero Wyner conditional mutual information $I(Y; Z \mid \Theta) > 0$. Evaluating degree-16 parametric optimization on the worst-case empirical measure $\mu^*$ of \texttt{Asym-16} produces a numerical saddle gap $\le +0.000027$ across $\eta \in [0.30, 0.54]$ (and $+0.000023$ at Voitle's operating point $\eta \approx 0.51625$, $\tau = 0.4875754$), while unrestricted 256-parameter free 4-density $(f, g, f_*, g_*)$ probes at $(\eta = 0.500, \tau = 0.4735)$ still yield $\max(I_1, I_2) \ge 0.501928 > 0.50000$ and 16-bin asymmetric step filters yield $0.512280$. Because BFGS over nonconvex degree-16 spaces is not a global minimax certificate over measurable $M = \infty$ densities, we report these saddle-gap figures honestly as strong numerical optimality evidence rather than a proved minimax theorem.
 \end{remark}
 
-\subsection{$d$-Dimensional Product-Group Architecture and Coordinate-Split Digits}
+\subsection{\texorpdfstring{$d$}{d}-Dimensional Product-Group Architecture and Coordinate-Split Digits}
 \label{subsec:ddim}
 
 Let $d \ge 1$ be a constant integer, let $w_1, \dots, w_n \in \ZZ_{\ge 0}^d$ be nonnegative weight vectors, and let $\prod_{r=1}^d [L_r, R_r] \subseteq \ZZ_{\ge 0}^d$ be a target box with volume $\prod_{r=1}^d (R_r + 1) \le 2^{\eta n}$. Prune any item $i$ having $w_{i,r} > R_r$ for some $r \in [d]$; denote the original item count by $n \ge 1$.
@@ -341,7 +341,7 @@ Partition each cyclic factor $\ZZ/P_r\ZZ$ into $O(\log P_r) = O(n)$ dyadic bands
   \]
   defines an injection $B' \hookrightarrow H \times L$ satisfying, for all $d \ge 1$:
   \begin{equation}
-    B_\pi \le |L| < 2 B_\pi, \qquad |H| < \frac{2 M'}{B_\pi}, \qquad |H|\cdot|L| < 2 M', \qquad y_i(h) - z_i(\ell) \equiv x_i(k, k_0) \pmod{Q_{\mathrm{ang}}},
+    B_\pi \le |L| < 2 B_\pi, \quad |H| < \frac{2 M'}{B_\pi}, \quad |H|\cdot|L| < 2 M', \quad y_i(h) - z_i(\ell) \equiv x_i(k, k_0) \pmod{Q_{\mathrm{ang}}},
   \end{equation}
   where $y_i(h)$ absorbs $\phi_i$, the base offset $\sum_r (Q_{\mathrm{ang}}/P_r) a_r w_{i,r} + (Q_{\mathrm{ang}}/Q) k_0 u_i$, and the high-digit sum, while $-z_i(\ell)$ holds the low-digit sum.
 \end{enumerate}
@@ -378,7 +378,7 @@ For every constant $d \ge 1$ and every capacity exponent $\eta \in \{0.300, 0.40
 
 We now turn to two challenging extensions with arbitrary $b = n^c$-bit integers: worst-case Exact Subset Product (without factoring any input integer) and strongly correlated 0-1 Knapsack / structured Max-Subset-Sum.
 
-\subsection{Self-Contained Factoring-Free Exact Subset Product in $O_c(2^{0.48882 n})$ Time}
+\subsection{Self-Contained Factoring-Free Exact Subset Product in \texorpdfstring{$O_c(2^{0.48882 n})$}{O\_c(2\^{}(0.48882 n))} Time}
 \label{subsec:subset-product}
 
 Given positive $b$-bit integers $a_1, \dots, a_n \in \ZZ_{\ge 1}$ ($b \le n^c$) and target $t \in \ZZ_{\ge 0}$, Exact Subset Product asks whether there exists $I \subseteq [n]$ with $\prod_{i \in I} a_i = t$. Factoring $a_i$ or $t$ is neither sub-exponential in $b$ (when $b = n^c$) nor known in polynomial time; we eliminate integer factoring of $a_i$ and $t$ completely.
@@ -392,7 +392,7 @@ For every constant $c \ge 1$, worst-case Exact Subset Product on $n$ positive $b
 We assemble five self-contained phases, verifying every arithmetic, divisibility, and probabilistic invariant explicitly.
 
 \paragraph{Phase~1 (Trivial Cutoffs and Preliminary High-Deficiency Search).}
-If $t = 0$ or $t > \prod_{i=1}^n a_i$, output \texttt{NO} deterministically; if $t = 1$, output \texttt{YES} ($I = \emptyset$). Draw MVV tie-weights $u_i \sim \mathrm{Unif}\{1, \dots, N_0\}$ with $N_0 = 12 n$. Define the multiplicative subset-product image $\Pi(V) := \{\prod_{i \in V} a_i : I \subseteq V\}$ and multiplicative deficiency $d_{\times}(V) := |V| - \log_2 |\Pi(V)|$; as in~\cite[Proposition~2.4]{OpenAI138}, $d_\times$ is superadditive on disjoint sets and satisfies $0 \le d_\times(V \cup \{i\}) - d_\times(V) \le 1$. Running capped incremental MitM on a random $\lfloor n/2 \rfloor$-split that deduplicates sorted pairs $(\prod_{i \in I} a_i, \sum_{i \in I} u_i)$ (each entry has $O(nb)$ bits) with cap $2^{\lceil \tau_{\mathrm{pre}} n \rceil}$ ($\tau_{\mathrm{pre}} = 0.48880$) either decides the instance w.p.\ $\ge 47/48$ (if $\EE[d_\times(V)] > \delta_0 n$, $\delta_0 = 0.5 - 0.48880 + 0.00003$) or certifies low expected deficiency $\EE[d_\times(V)] \le \delta_0 n$.
+If $t = 0$ or $t > \prod_{i=1}^n a_i$, output \texttt{NO} deterministically; if $t = 1$, output \texttt{YES} ($I = \emptyset$). Draw MVV tie-weights $u_i \sim \mathrm{Unif}\{1, \dots, N_0\}$ with $N_0 = 12 n$. Define the multiplicative subset-product image $\Pi(V) := \{\prod_{i \in I} a_i : I \subseteq V\}$ and multiplicative deficiency $d_{\times}(V) := |V| - \log_2 |\Pi(V)|$; as in~\cite[Proposition~2.4]{OpenAI138}, $d_\times$ is superadditive on disjoint sets and satisfies $0 \le d_\times(V \cup \{i\}) - d_\times(V) \le 1$. Running capped incremental MitM on a random $\lfloor n/2 \rfloor$-split that deduplicates sorted pairs $(\prod_{i \in I} a_i, \sum_{i \in I} u_i)$ (each entry has $O(nb)$ bits) with cap $2^{\lceil \tau_{\mathrm{pre}} n \rceil}$ ($\tau_{\mathrm{pre}} = 0.48880$) either decides the instance w.p.\ $\ge 47/48$ (if $\EE[d_\times(V)] > \delta_0 n$, $\delta_0 = 0.5 - 0.48880 + 0.00003$) or certifies low expected deficiency $\EE[d_\times(V)] \le \delta_0 n$.
 
 \paragraph{Phase~2 (Cyclic CRT Checksum Group $\ZZ/((P - 1) S_{\mathrm{mod}})\ZZ$ and Factoring-Free BSGS).}
 Set $\eta = 0.51767$ and fix an odd prime $S_{\mathrm{mod}} \in [n N_0 + 1, 2n N_0]$ deterministically (e.g.\ by trial division in $O(n^3)$ time; for $n \ge 5$, $S_{\mathrm{mod}} \ge 97$). Sample a uniform random prime
@@ -443,13 +443,13 @@ We explicitly refrain from claiming an unconditional transfer of Kapila's~\cite{
 \subsection{Correlated Arbitrary-Bit Slack 0-1 Knapsack and Structured Arbitrary-Bit Max-Subset-Sum}
 \label{subsec:d2-slack}
 
-Consider strongly correlated 0-1 Knapsack where $v_i = p w_i + d_i$ for an integer slope $p \ge 1$ and arbitrary $n^c$-bit profit slacks $d_i \in \ZZ$. When the total slack magnitude $D := \sum_{i=1}^n |d_i| + 1$ satisfies $W \cdot D \le 2^{\eta n}$ ($\eta \le 0.53075$), one can solve the problem in $O(2^{\tau_{\mathrm{fin}}(\eta) n})$ time by combining: (i)~a Bellman DP fallback when $W \le 2^{\tau n}$ (handling signed $v_i$ directly in $O(n W)$ time, ensuring $P_2 = D \le 2^{(\eta - \tau)n} \ll 2^{\tau n}$ whenever Fourier-LSF runs), (ii)~a centered 2D Taylor-binned NUFFT on $[0, Q_y) \times [0, p)$ for $1 < p \le P_2$ (grid size $\le 48 P_2 = O(P_2)$, $(\pi/4)^T/T!$ Taylor convergence, $\le 4$ 1D FFTs when $p > P_2$, plus explicit handling of the third region $y \ge V$ where $L_y = 0$), and (iii)~holding MVV weights $u$ \emph{fixed} across $R = 20n$ median-boosting runs (wrapped in $O(\log n)$ outer MVV retries).
+Consider strongly correlated 0-1 Knapsack where $v_i = p w_i + d_i$ for an $n^c$-bit integer slope $p \ge 1$ and arbitrary $n^c$-bit profit slacks $d_i \in \ZZ$. When the total slack magnitude $D := \sum_{i=1}^n |d_i| + 1$ satisfies $W \cdot D \le 2^{\eta n}$ ($\eta \le 0.53075$), one can solve the problem in $O(2^{\tau_{\mathrm{fin}}(\eta) n})$ time by combining: (i)~a Bellman DP fallback when $W \le 2^{\tau n}$ (handling signed $v_i$ directly in $O(n W)$ time, ensuring $P_2 = D \le 2^{(\eta - \tau)n} \ll 2^{\tau n}$ whenever Fourier-LSF runs), (ii)~a centered 2D Taylor-binned NUFFT on $[0, Q_y) \times [0, p)$ for $1 < p \le P_2$ (grid size $\le 48 P_2 = O(P_2)$, $(\pi/4)^T/T!$ Taylor convergence, $\le 4$ 1D FFTs when $p > P_2$, plus explicit handling of the third region $y \ge V$ where $L_y = 0$), and (iii)~holding MVV weights $u$ \emph{fixed} across $R = 20n$ median-boosting runs (wrapped in $O(\log n)$ outer MVV retries).
 
 However, requiring $W \cdot \sum |d_i| \le 2^{0.530 n}$ forces tiny slack magnitudes $|d_i| \le 2^{0.03 n}$ whenever $W = 2^{0.500 n}$. We now break this magnitude restriction completely, allowing \emph{arbitrary $n^c$-bit slacks $d_i$} (with $\sum |d_i| \sim 2^{n^c}$) whenever $|\Sigma(d)| \le 2^{0.0130 n}$.
 
-\begin{theorem}[Correlated Arbitrary-Bit Slack 0-1 Knapsack: \texttt{Cert~D2-Slack}]
+\begin{theorem}[Correlated Arbitrary-Bit Slack 0-1 Knapsack: \code{Cert~D2-Slack}]
 \label{thm:d2-slack}
-Let $c \ge 1$ be constant. Given a strongly correlated 0-1 Knapsack instance with $w_i \in \ZZ_{\ge 0}$, capacity $W \le 2^{0.500 n}$, profits $v_i = p w_i + d_i$ ($p \in \ZZ_{\ge 1}$), and arbitrary $n^c$-bit slacks $d_i \in \ZZ$ satisfying $|\Sigma(d)| \le 2^{0.0130 n}$, exact optimal profit is computed with probability $\ge 1 - o(1)$ in $O_c(2^{0.49925 n}) < 2^{0.500 n}$ randomized time.
+Let $c \ge 1$ be constant. Given a strongly correlated 0-1 Knapsack instance with $w_i \in \ZZ_{\ge 0}$, capacity $W \le 2^{0.500 n}$, profits $v_i = p w_i + d_i$ with an $n^c$-bit integer slope $p \in \ZZ_{\ge 1}$, and arbitrary $n^c$-bit slacks $d_i \in \ZZ$ satisfying $|\Sigma(d)| \le 2^{0.0130 n}$, exact optimal profit is computed with probability $\ge 1 - o(1)$ in $O_c(2^{0.49925 n}) < 2^{0.500 n}$ randomized time.
 \end{theorem}
 
 \begin{proof}
@@ -469,7 +469,7 @@ Why does \emph{unrestricted} arbitrary-bit Max-Subset-Sum remain open below $2^{
 
 \begin{theorem}[Explicit $P_{\mathrm{pair\text{-}heavy}}$ Barrier for Arbitrary-Bit Max-Subset-Sum]
 \label{thm:pair-heavy}
-Let $m = 0.47 n$ pairs have prefixes $p_{2j-1} = g_j$, $p_{2j} = M_0 + e_j - g_j$ ($g_j \sim \mathrm{Unif}[0, 2^{0.60 n}]$, $M_0 = 2^{0.60 n}$, with either $e_j = 0$ or $e_j \sim \mathrm{Unif}[0, 2^{0.02 n}]$ so all pair sums are distinct), let the remaining $s = 0.06 n$ items have $p_i = 0$, and set $w_i = B p_i + r_i$ ($B = 2^{10 n^2}$, $r_i \sim \mathrm{Unif}[0, 2^{n^2}]$) with $W = B(0.235 n M_0 + E_0) + R$. With probability $1 - o(1)$:
+Let $m = 0.47 n$ pairs have prefixes $p_{2j-1} = g_j$, $p_{2j} = M_0 + e_j - g_j$ ($g_j \sim \mathrm{Unif}[0, 2^{2n}]$, $M_0 = 2^{2n}$, with either $e_j = 0$ or $e_j \sim \mathrm{Unif}[0, 2^{0.02 n}]$ so all pair sums are distinct), let the remaining $s = 0.06 n$ items have $p_i = 0$, and set $w_i = B p_i + r_i$ ($B = 2^{10 n^2}$, $r_i \sim \mathrm{Unif}[0, 2^{n^2}]$) with $W = B(0.235 n M_0 + E_0) + R$. With probability $1 - o(1)$:
 \begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
   \item $|\Sigma(w)| = 2^n$ (literal zero deficiency $d_w([n]) = 0$, defeating DP and distinct-sum MitM);
   \item $|\Sigma(p)| \ge (1 + m/3) 3^m \ge 3^{0.47 n} = 2^{0.74493 n} \gg 2^{0.53075 n}$ (no zero-alias prefix prime $\le 2^{0.53075 n}$ exists);
@@ -478,17 +478,17 @@ Let $m = 0.47 n$ pairs have prefixes $p_{2j-1} = g_j$, $p_{2j} = M_0 + e_j - g_j
 \end{theorem}
 
 \begin{proof}
-Because $r_i$ are uniform in $[0, 2^{n^2}]$ with $n^2 \gg 2n$, all $2^n$ subset sums of $r_i$ are distinct w.p.\ $1 - 2^{-\Omega(n^2)}$, forcing $|\Sigma(w)| = 2^n$. For each pair $j$, the choices $\{0, 1\}^2 \setminus \{(1,1)\}$ yield three distinct values $\{0, g_j, M_0 + e_j - g_j\}$ (since $g_j$ are generic $0.60 n$-bit integers), while choosing $r$ complete pairs $(1,1)$ and selecting from the remaining $m - r$ pairs yields at least $3^m + \frac{m}{3} 3^m = (1 + m/3)3^m \ge 2^{0.74493 n}$ distinct prefix sums (for $e_j = 0$, exact equality holds for generic $g_j$). Finally, picking any $m/2$ complete pairs $(1, 1)$ plus any subset of the $s = 0.06 n$ zero-prefix items hits $T_p = (m/2) M_0$ (for $e_j = 0$), yielding $\binom{m}{m/2} 2^s = \Theta(n^{-1/2}) 2^{(0.47 + 0.06)n} = \Theta(n^{-1/2}) 2^{0.530 n}$ subsets; under $e_j \in [0, 2^{0.02 n}]$, pigeonhole over the $O(n 2^{0.02 n})$ possible sums $\sum e_j$ yields a bucket of size $\ge \Omega(n^{-3/2}) 2^{0.510 n}$.
+Because $r_i$ are uniform in $[0, 2^{n^2}]$ with $n^2 \gg 2n$, all $2^n$ subset sums of $r_i$ are distinct w.p.\ $1 - 2^{-\Omega(n^2)}$, forcing $|\Sigma(w)| = 2^n$. For each pair $j$, the choices $\{0, 1\}^2 \setminus \{(1,1)\}$ yield three distinct values $\{0, g_j, M_0 + e_j - g_j\}$, while choosing $r$ complete pairs $(1,1)$ and selecting from the remaining $m - r$ pairs yields $\sum_{z=0}^m \binom{m}{z} 2^{m-z}(z + 1) = (1 + m/3) 3^m < 2^{0.75 n}$ distinct formal combinations. Because $g_j$ are independent uniform $2n$-bit integers (with $2^{2n} \ll B = 2^{10 n^2}$), birthday collisions among these $< 2^{0.75 n}$ linear forms occur with probability at most $2^{1.5 n - 2n} = 2^{-\Omega(n)}$, establishing $|\Sigma(p)| \ge (1 + m/3) 3^m \ge 2^{0.74493 n}$ w.p.\ $1 - 2^{-\Omega(n)}$ (with exact equality when $e_j = 0$). Finally, picking any $m/2$ complete pairs $(1, 1)$ plus any subset of the $s = 0.06 n$ zero-prefix items hits $T_p = (m/2) M_0$ (for $e_j = 0$), yielding $\binom{m}{m/2} 2^s = \Theta(n^{-1/2}) 2^{(0.47 + 0.06)n} = \Theta(n^{-1/2}) 2^{0.530 n}$ subsets; under $e_j \in [0, 2^{0.02 n}]$, pigeonhole over the $O(n 2^{0.02 n})$ possible sums $\sum e_j$ yields a bucket of size $\ge \Omega(n^{-3/2}) 2^{0.510 n}$.
 \end{proof}
 
 % ============================================================================
-\section{Native $q$-Ary Fourier-LSF, Zero-Histogram Alias Extraction, and Signed / Equal-Subset-Sum}
+\section{Native \texorpdfstring{$q$}{q}-Ary Fourier-LSF, Zero-Histogram Alias Extraction, and Signed / Equal-Subset-Sum}
 \label{sec:qary}
 % ============================================================================
 
 For an integer alphabet size $q \ge 2$, the $q$-ary Subset Sum problem asks whether there exists $x \in \{0, 1, \dots, q - 1\}^n$ such that $\sum_{i=1}^n x_i a_i = t$. Standard Horowitz--Sahni meet-in-the-middle solves this in $O^*(q^{n/2}) = O^*(2^{(\frac{1}{2}\log_2 q)n})$ time. Reducing $q$-ary variables to $\lceil \log_2 q \rceil n$ binary variables completely fails to beat $q^{n/2}$ for non-powers of $2$ (for $q = 3$, even Voitle's binary $0.48758 n$ gives $2^{0.97515 n} \gg 3^{n/2} = 2^{0.79248 n}$), and as we show below, native $q$-ary Fourier-LSF strictly beats binary bit-splitting even when $q$ \emph{is} a power of $2$ ($q = 4, 8$)!
 
-\subsection{$(q - 1)$-Breakpoint MVV Isolation, Phase Orthogonality, and the $q$-Ary Dirichlet Kernel}
+\subsection{\texorpdfstring{$(q - 1)$}{(q-1)}-Breakpoint MVV Isolation, Phase Orthogonality, and the \texorpdfstring{$q$}{q}-Ary Dirichlet Kernel}
 \label{subsec:qary-kernel}
 
 \begin{lemma}[$(q - 1)$-Breakpoint MVV Isolation and Exact Phase Orthogonality]
@@ -559,30 +559,30 @@ As $q$ grows, balancing $\eta = \log_2 q - \tau + (\log_2(2q-1) - \gamma)\mu$ wi
 \end{equation}
 which improves monotonically ($R(3) = 2.738$, $R(4) = 2.354$, $R(5) = 2.151$, approaching $1$ as $q \to \infty$).
 
-\subsection{Eight Exact-Certified $q$-Ary Theorems, Signed Subset Sum, and Equal-Subset-Sum}
+\subsection{Eight Exact-Certified \texorpdfstring{$q$}{q}-Ary Theorems, Signed Subset Sum, and Equal-Subset-Sum}
 \label{subsec:qary-certs}
 
-Combining Theorem~\ref{thm:asym-lsf}, Theorem~\ref{thm:parseval-strip} (crucial for $q = 4, 5$ where $\|f\|_2 > \sqrt{2}$), Lemma~\ref{lem:holder-convex}, Lemma~\ref{lem:ddim-split}, and Theorem~\ref{thm:qary-alias}, our exact \texttt{Fraction} verifier (\texttt{certify\_s3\_qary\_exact.py}, $44.8\text{ s}$, zero floating-point assertions, all rounding losses $< 23 < 30$) certifies all eight flagship regimes in Table~\ref{tab:qary-certs}.
+Combining Theorem~\ref{thm:asym-lsf}, Theorem~\ref{thm:parseval-strip} (crucial for $q = 4, 5$ where $\|f\|_2 > \sqrt{2}$), Lemma~\ref{lem:holder-convex}, Lemma~\ref{lem:ddim-split}, and Theorem~\ref{thm:qary-alias}, our exact \texttt{Fraction} verifier (\code{certify\_s3\_qary\_exact.py}, $44.8\text{ s}$, zero floating-point assertions, all rounding losses $< 23 < 30$) certifies all eight flagship regimes in Table~\ref{tab:qary-certs}.
 
 \begin{table}[htbp]
 \centering
-\caption{Eight 100\% exact \texttt{fractions.Fraction} degree-12 asymmetric $q$-ary Fourier-LSF certificates ($q \in \{3, 4, 5\}$). Note that \texttt{Q3-HALF} ($\eta = 0.79250 > \frac{1}{2}\log_2 3 = 0.79248125\dots$) and \texttt{Q4-HALF} ($\eta = 1.00005 > 1.0$) include strict exponential MVV headroom above $q^{n/2}$, and all $q \in \{4, 5\}$ certificates use the exact $O(y^2)$ Parseval strip enclosure of Theorem~\ref{thm:parseval-strip}. All eight certificates have rounding loss $< 23 < 30$ and uniform MSE exponent $\le -5.95 \times 10^{-5}$.}
+\caption{Eight 100\% exact \texttt{fractions.Fraction} degree-12 asymmetric $q$-ary Fourier-LSF certificates ($q \in \{3, 4, 5\}$). Columns $\log_2 I_1$, $\log_2 I_2(a)$, and $\log_2 I_2(0)$ report certified exact rational upper bounds ($\le$); column $b^n$ reports the strictly rounded-up exponential base ($b > 2^\tau$). Both \texttt{Q3-HALF} ($\eta = 0.79250 > \frac{1}{2}\log_2 3 = 0.79248125\dots$) and \texttt{Q4-HALF} ($\eta = 1.00005 > 1.0$) include strict exponential MVV headroom above $q^{n/2}$, and all $q \in \{4, 5\}$ certificates use the exact $O(y^2)$ Parseval strip enclosure of Theorem~\ref{thm:parseval-strip}. All eight certificates have rounding loss $< 23 < 30$ and uniform MSE exponent $\le -5.95 \times 10^{-5}$.}
 \label{tab:qary-certs}
 \scriptsize
-\setlength{\tabcolsep}{1.4pt}
-\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
-\textbf{Cert} & $q$ & $\eta$ & \textbf{Runtime} & $2^\tau$ & $\log_2 I_1 \le$ & $\log_2 I_2(a) \le$ & $\log_2 I_2(0) \le$ & \textbf{Strip, Err} & \textbf{Regime / Sec.~5} \\
+\textbf{Cert} & $q$ & $\eta$ & \textbf{Runtime} & $b^n$ & $\log_2 I_1$ & $\log_2 I_2(a)$ & $\log_2 I_2(0)$ & \textbf{Strip / Err} & \textbf{Regime / Sec.~5} \\
 \midrule
-\texttt{Q3-HALF} & $3$ & $0.79250$ & $O(2^{0.73935 n})$ & $1.66942^n$ & $0.791328$ & $0.791489$ & $0.430337$ & $|Q-1|{\le}0.672$, $1.3\text{e-}9$ & Zero-alias, $W{\le}3^{n/2}$ \\
-\texttt{Q3-BEAT-YS} & $3$ & $0.82000$ & $O(2^{0.76195 n})$ & $1.69578^n$ & $0.818827$ & $0.818971$ & $0.450666$ & $|Q-1|{\le}0.684$, $1.6\text{e-}9$ & $<1.6994^n$, $W{\le}2^{0.82n}$ \\
-\texttt{Q3-CAP} & $3$ & $0.85790$ & $O(2^{0.79245 n})$ & $1.73201^n$ & $0.857050$ & $0.857429$ & $0.480314$ & $|Q-1|{\le}0.700$, $1.8\text{e-}9$ & $<3^{n/2}$, $W{\le}2^{0.858n}$ \\
-\texttt{Q3-GEN} & $3$ & $0.83850$ & $O_c(2^{0.77710 n})$ & $1.71368^n$ & $0.836421$ & $0.836361$ & \emph{(Sec.~5)} & $|Q-1|{\le}0.691$, $1.7\text{e-}9$ & $K{=}12, \mu{=}0.0396$ \\
-\texttt{Q4-HALF} & $4$ & $1.00005$ & $O(2^{0.92195 n})$ & $1.89467^n$ & $0.999473$ & $0.999498$ & $0.551901$ & $|Q|{\ge}0.260$, $2.1\text{e-}4$ & Beats $2n$-bin $1.928^n$ \\
-\texttt{Q4-CAP} & $4$ & $1.10000$ & $O(2^{0.99990 n})$ & $1.99986^n$ & $1.099615$ & $1.099753$ & $0.626471$ & $|Q|{\ge}0.244$, $3.3\text{e-}10$ & $<2^n$, $W{\le}2^{1.10n}$ \\
-\texttt{Q4-GEN} & $4$ & $1.06650$ & $O_c(2^{0.97445 n})$ & $1.96489^n$ & $1.064685$ & $1.064736$ & \emph{(Sec.~5)} & $|Q|{\ge}0.239$, $2.2\text{e-}4$ & $K{=}10, \mu{=}0.0474$ \\
-\texttt{Q5-GEN} & $5$ & $1.24600$ & $O_c(2^{1.12595 n})$ & $2.18245^n$ & $1.244534$ & $1.244306$ & \emph{(Sec.~5)} & $|Q|{\ge}0.213$, $8.7\text{e-}6$ & $K{=}9, \mu{=}0.0536$ \\
+\texttt{Q3-HALF} & $3$ & $0.79250$ & $O(2^{0.73935 n})$ & $1.66943^n$ & $0.791328$ & $0.791489$ & $0.430337$ & $|Q{-}1|{\le}0.672$, $1.3\text{e-}9$ & Zero-alias, $W{\le}3^{n/2}$ \\
+\texttt{Q3-BEAT-YS} & $3$ & $0.82000$ & $O(2^{0.76195 n})$ & $1.69579^n$ & $0.818827$ & $0.818971$ & $0.450666$ & $|Q{-}1|{\le}0.684$, $1.6\text{e-}9$ & $<1.6994^n$, $W{\le}2^{0.82n}$ \\
+\texttt{Q3-CAP} & $3$ & $0.85790$ & $O(2^{0.79245 n})$ & $1.73202^n$ & $0.857050$ & $0.857429$ & $0.480314$ & $|Q{-}1|{\le}0.700$, $1.8\text{e-}9$ & $<3^{n/2}$, $W{\le}2^{0.858n}$ \\
+\texttt{Q3-GEN} & $3$ & $0.83850$ & $O_c(2^{0.77710 n})$ & $1.71369^n$ & $0.836421$ & $0.836361$ & \emph{(Sec.~5)} & $|Q{-}1|{\le}0.691$, $1.7\text{e-}9$ & $K{=}12, \mu{=}0.03960$ \\
+\texttt{Q4-HALF} & $4$ & $1.00005$ & $O(2^{0.92195 n})$ & $1.89468^n$ & $0.999473$ & $0.999498$ & $0.551901$ & $|Q|{\ge}0.260$, $2.1\text{e-}4$ & Beats $2n$-bin $1.928^n$ \\
+\texttt{Q4-CAP} & $4$ & $1.10000$ & $O(2^{0.99990 n})$ & $1.99987^n$ & $1.099615$ & $1.099753$ & $0.626471$ & $|Q|{\ge}0.244$, $3.3\text{e-}10$ & $<2^n$, $W{\le}2^{1.10n}$ \\
+\texttt{Q4-GEN} & $4$ & $1.06650$ & $O_c(2^{0.97445 n})$ & $1.96490^n$ & $1.064685$ & $1.064736$ & \emph{(Sec.~5)} & $|Q|{\ge}0.239$, $2.2\text{e-}4$ & $K{=}10, \mu{=}0.04735$ \\
+\texttt{Q5-GEN} & $5$ & $1.24600$ & $O_c(2^{1.12595 n})$ & $2.18246^n$ & $1.244534$ & $1.244306$ & \emph{(Sec.~5)} & $|Q|{\ge}0.213$, $8.7\text{e-}6$ & $K{=}9, \mu{=}0.05360$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -591,38 +591,38 @@ Combining Theorem~\ref{thm:asym-lsf}, Theorem~\ref{thm:parseval-strip} (crucial 
 \label{thm:qary-all}
 For every constant $c \ge 1$ and arbitrary $n^c$-bit integers $a_1, \dots, a_n, t$:
 \begin{enumerate}[leftmargin=*,nosep,topsep=3pt]
-  \item Worst-case $q$-ary Subset Sum ($\sum_{i=1}^n x_i a_i = t$, $x \in \{0, \dots, q - 1\}^n$) is decided with probability $\ge 5/6$ in $O_c(2^{0.77710 n}) = O_c(1.71368^n) \ll 3^{n/2}$ for $q = 3$, $O_c(2^{0.97445 n}) = O_c(1.96489^n) \ll 4^{n/2}$ for $q = 4$, and $O_c(2^{1.12595 n}) = O_c(2.18245^n) \ll 5^{n/2}$ for $q = 5$. Notably, our native $q = 4$ bound strictly beats expanding $x_i = b_{i,0} + 2 b_{i,1}$ to $2n$ binary variables and running Voitle's record ($2 \times 0.4875754 n = 0.97515 n = 1.96585^n$).
-  \item \textbf{Non-Zero-Target Signed Subset Sum ($\sum_{i=1}^n x_i a_i = t$, $x \in \{-1, 0, +1\}^n$, arbitrary $t \neq 0$):} Shifting $y_i = x_i + 1 \in \{0, 1, 2\}$ and $t' = t + \sum_{i=1}^n a_i$ (negating negative $a_i$ and filtering $a_i = 0$ upfront) yields the first worst-case sub-$3^{n/2}$ algorithm, running in $O_c(1.71368^n)$ time (whereas pigeonhole Subset Balancing requires $t = 0$).
+  \item Worst-case $q$-ary Subset Sum ($\sum_{i=1}^n x_i a_i = t$, $x \in \{0, \dots, q - 1\}^n$) is decided with probability $\ge 5/6$ in $O_c(2^{0.77710 n}) \subseteq O_c(1.71369^n) \ll 3^{n/2}$ for $q = 3$, $O_c(2^{0.97445 n}) \subseteq O_c(1.96490^n) \ll 4^{n/2}$ for $q = 4$, and $O_c(2^{1.12595 n}) \subseteq O_c(2.18246^n) \ll 5^{n/2}$ for $q = 5$. Notably, our native $q = 4$ bound strictly beats expanding $x_i = b_{i,0} + 2 b_{i,1}$ to $2n$ binary variables and running Voitle's record ($2 \times 0.4875754 n = 0.97515 n$, base $1.96585^n$).
+  \item \textbf{Non-Zero-Target Signed Subset Sum ($\sum_{i=1}^n x_i a_i = t$, $x \in \{-1, 0, +1\}^n$, arbitrary $t \neq 0$):} Shifting $y_i = x_i + 1 \in \{0, 1, 2\}$ and $t' = t + \sum_{i=1}^n a_i$ (negating negative $a_i$ and filtering $a_i = 0$ upfront) yields the first worst-case sub-$3^{n/2}$ algorithm, running in $O_c(1.71369^n)$ time (whereas pigeonhole Subset Balancing requires $t = 0$).
 \end{enumerate}
 \end{theorem}
 
 \begin{theorem}[Bounded-Sum $q$-Ary $d$-Dimensional Optimization and Equal-Subset-Sum]
 \label{thm:qary-bounded}
-For constant $d \ge 1$, nonnegative vectors $w_i \in \ZZ_{\ge 0}^d$, and target box $\prod_{r=1}^d [L_r, R_r]$ with $\prod_{r=1}^d (R_r + 1) \le 2^{\eta n}$, $q$-ary $d$-dimensional Interval Subset Sum and Bounded-Multiplicity Multidimensional Knapsack run in $O(1.66942^n)$ ($q = 3, \eta = 0.79250$), $O(1.73201^n) < 3^{n/2}$ ($q = 3, \eta = 0.85790$), $O(1.89467^n)$ ($q = 4, \eta = 1.00005$, beating $2n$-bit binary $0.94730 n$ by $-0.0254 n$), and $O(1.99986^n) < 2^n$ ($q = 4, \eta = 1.10000$).
+For constant $d \ge 1$, nonnegative vectors $w_i \in \ZZ_{\ge 0}^d$, and target box $\prod_{r=1}^d [L_r, R_r]$ with $\prod_{r=1}^d (R_r + 1) \le 2^{\eta n}$, $q$-ary $d$-dimensional Interval Subset Sum and Bounded-Multiplicity Multidimensional Knapsack run in $O(1.66943^n)$ ($q = 3, \eta = 0.79250$), $O(1.73202^n) < 3^{n/2}$ ($q = 3, \eta = 0.85790$), $O(1.89468^n)$ ($q = 4, \eta = 1.00005$, beating $2n$-bit binary $0.94730 n$ by $-0.0254 n$), and $O(1.99987^n) < 2^n$ ($q = 4, \eta = 1.10000$).
 \end{theorem}
 
 \begin{corollary}[Equal-Subset-Sum ($t = 0$) in Bounded-Sum and Low-Image Regimes]
 \label{cor:equal-ss}
-Consider Equal-Subset-Sum ($\exists x \in \{-1, 0, +1\}^n \setminus \{0\}$ with $\sum_{i=1}^n x_i a_i = 0$). Shifting $y_i = x_i + 1 \in \{0, 1, 2\}$ maps $x = 0$ to the unique trivial vector $\one = (1, \dots, 1)$ with tie-weight $s_{\mathrm{triv}} = \sum_{i=1}^n u_i$. Applying Lemma~\ref{lem:qary-mvv} to $\mathcal{F}_{\mathrm{nontriv}} = \{y \in \{0, 1, 2\}^n \setminus \{\one\} : \sum a_i y_i = \sum a_i\}$ and subtracting $\one_{s = s_{\mathrm{triv}}} \prod_{i=1}^n e_P(\phi_i)$ from the checksum $V_s$ cancels $y = \one$ identically (even if $s^* = s_{\mathrm{triv}}$, while $0 < |s_{\mathrm{triv}} - s| \le 2n N_0 \ll P$ prevents $\one$ from aliasing any $s \neq s_{\mathrm{triv}}$); in preliminary MitM, attaching a 1-bit \texttt{only\_ones} flag to each sum detects non-trivial solutions cleanly. Consequently:
+Consider Equal-Subset-Sum ($\exists x \in \{-1, 0, +1\}^n \setminus \{0\}$ with $\sum_{i=1}^n x_i a_i = 0$). Shifting $y_i = x_i + 1 \in \{0, 1, 2\}$ maps $x = 0$ to the unique trivial vector $\one = (1, \dots, 1)$ with tie-weight $s_{\mathrm{triv}} = \sum_{i=1}^n u_i$. Applying Lemma~\ref{lem:qary-mvv} to $\mathcal{F}_{\mathrm{nontriv}} = \{y \in \{0, 1, 2\}^n \setminus \{\one\} : \sum a_i y_i = \sum a_i\}$ and subtracting $\one_{s = s_{\mathrm{triv}}} \prod_{i=1}^n e_P(\phi_i)$ from the checksum $V_s$ cancels $y = \one$ identically (even if $s^* = s_{\mathrm{triv}}$, while $0 < |s_{\mathrm{triv}} - s| \le 2n N_0 \ll P$ prevents $\one$ from aliasing any $s \neq s_{\mathrm{triv}}$); in preliminary MitM, attaching a 1-bit \code{only\_ones} flag to each sum detects non-trivial solutions cleanly. Consequently:
 \begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
-  \item For bounded sum $\sum_{i=1}^n |a_i| \le \frac{1}{2} 3^{n/2}$ (so $t' = \sum |a_i|$ sits inside $P = 2^{\lceil \log_2(2\sum|a_i| + 1) \rceil} \le 4 \cdot 3^{n/2} \ll 2^{0.79250 n}$), Equal-Subset-Sum runs unconditionally in $O(2^{0.73935 n}) = O(1.66942^n)$ (\texttt{Cert~Q3-HALF}), beating Yamano--Shibuya's $1.6994^n$ by $-0.0300$ in the base!
-  \item For $b = n^c$-bit (or $b \le 2^{0.00001 n}$-bit) inputs with $|\Sigma_3(a)| \le 3^{n/2}$, hashing onto the 2D group $(\ZZ/P\ZZ) \times (\ZZ/Q\ZZ)$ via $(a_i \bmod P, u_i)$ for a random prime $P \sim 100 b |\Sigma_3(a)|$ satisfies $\frac{1}{n}\log_2 P \le \frac{1}{2}\log_2 3 + 0.00001 < 0.79250$ and avoids all aliases w.p.\ $\ge 0.99$ (because keeping $u_i$ in the separate second coordinate prevents $N_0$ from inflating the collision union bound over $\Sigma_3(a)$), yielding $O_c(1.66942^n)$.
-  \item Even above the $3^{n/2}$ threshold, up to $\sum |a_i| \le \frac{1}{2} 2^{0.820 n}$, \texttt{Cert~Q3-BEAT-YS} runs in $O(2^{0.76195 n}) = O(1.69578^n) < 1.6994^n$, beating both DP and Yamano--Shibuya simultaneously.
+  \item For bounded sum $\sum_{i=1}^n |a_i| \le \frac{1}{2} 3^{n/2}$ (so $t' = \sum |a_i|$ sits inside $P = 2^{\lceil \log_2(2\sum|a_i| + 1) \rceil} \le 4 \cdot 3^{n/2} \ll 2^{0.79250 n}$), Equal-Subset-Sum runs unconditionally in $O(2^{0.73935 n}) \subseteq O(1.66943^n)$ (\code{Cert~Q3-HALF}), beating Yamano--Shibuya's $1.6994^n$ by nearly $0.030$ in the base!
+  \item For $b = n^c$-bit (or $b \le 2^{0.00001 n}$-bit) inputs with $|\Sigma_3(a)| \le 3^{n/2}$, hashing onto the 2D group $(\ZZ/P\ZZ) \times (\ZZ/Q\ZZ)$ via $(a_i \bmod P, u_i)$ for a random prime $P \sim 100 b |\Sigma_3(a)|$ satisfies $\frac{1}{n}\log_2 P \le \frac{1}{2}\log_2 3 + 0.00001 < 0.79250$ and avoids all aliases w.p.\ $\ge 0.99$ (because keeping $u_i$ in the separate second coordinate prevents $N_0$ from inflating the collision union bound over $\Sigma_3(a)$), yielding $O_c(1.66943^n)$.
+  \item Even above the $3^{n/2}$ threshold, up to $\sum |a_i| \le \frac{1}{2} 2^{0.820 n}$, \code{Cert~Q3-BEAT-YS} runs in $O(2^{0.76195 n}) \subseteq O(1.69579^n) < 1.6994^n$, beating both DP and Yamano--Shibuya simultaneously.
 \end{enumerate}
 \end{corollary}
 
 \begin{remark}[Honest Comparison for Arbitrary-Bit Equal-Subset-Sum]
-For unrestricted arbitrary-bit $t = 0$ Equal-Subset-Sum, our all-inputs algorithm \texttt{Cert~Q3-GEN} achieves $O_c(1.71368^n)$, beating MitM $1.73205^n$ unconditionally via Fourier-LSF, \emph{but does not beat} the combinatorial pigeonhole records of~\cite{MNPW2019} ($1.7088^n$),~\cite{RandolphWegrzycki2026} ($1.7067^n$), and~\cite{YamanoShibuya2026} ($1.6994^n$). Indeed, even the $q = 3$ Sanov+Alias floor sits at $1.70761^n$, and the zero-overhead 2-way LSF wall sits at $1.6971^n$. Those $t = 0$ algorithms exploit pigeonhole collisions in $\Sigma_2(a)$ (which automatically produce a $t = 0$ difference in $\{-1,0,+1\}^n$) and fail completely when $t \neq 0$, where Theorem~\ref{thm:qary-all}(2) sets the worst-case frontier.
+For unrestricted arbitrary-bit $t = 0$ Equal-Subset-Sum, our all-inputs algorithm \code{Cert~Q3-GEN} achieves $O_c(1.71369^n)$, beating MitM $1.73205^n$ unconditionally via Fourier-LSF, \emph{but does not beat} the combinatorial pigeonhole records of~\cite{MNPW2019} ($1.7088^n$),~\cite{RandolphWegrzycki2026} ($1.7067^n$), and~\cite{YamanoShibuya2026} ($1.6994^n$). Indeed, even the $q = 3$ Sanov+Alias floor sits at $1.70761^n$, and the zero-overhead 2-way LSF wall sits at $1.6971^n$. Those $t = 0$ algorithms exploit pigeonhole collisions in $\Sigma_2(a)$ (which automatically produce a $t = 0$ difference in $\{-1,0,+1\}^n$) and fail completely when $t \neq 0$, where Theorem~\ref{thm:qary-all}(2) sets the worst-case frontier.
 \end{remark}
 
 % ============================================================================
-\section{Exponential Randomness Collapse ($O(n \log n)$ Bits) and Five Derandomization Barriers}
+\section{Exponential Randomness Collapse (\texorpdfstring{$O(n \log n)$}{O(n log n)} Bits) and Five Derandomization Barriers}
 \label{sec:randomness}
 % ============================================================================
 
-OpenAI~[138]'s Fourier-LSF algorithm consumes $O(n \cdot 2^{\tau n})$ random bits (dominated by $2^{\tau n}$ i.i.d.\ match samples and $R_j$ random block LSF tables). On bounded-sum instances with $t \le 2^{0.49 n}$, Bellman DP~\cite{Bellman1957} and Chan's deterministic algorithm~\cite{Chan2018} already run deterministically in $< 2^{0.5 n}$ time; thus derandomization becomes genuinely non-trivial at $t \ge 2^{0.500 n}$ (where both DP and Horowitz--Sahni / Liu~\cite{Liu2026} require $\Omega(2^{0.500 n})$ time). We prove that \textbf{100\% of LSF block-table randomness is eliminable deterministically in $2^{O(\sqrt{n})}$ time}, and that total randomness of all zero-alias bounded-sum algorithms collapses exponentially from $O(n 2^{0.474 n})$ bits down to \textbf{$O(n \log n)$ bits}, before proving five unconditional barriers showing why full deterministic $< 2^{0.5 n}$ Subset Sum remains open.
+OpenAI~[138]'s Fourier-LSF algorithm consumes $O(n \cdot 2^{\tau n})$ random bits (dominated by $2^{\tau n}$ i.i.d.\ match samples and $R_j$ random block LSF tables). On bounded-sum instances with $t \le 2^{0.49 n}$, Bellman DP~\cite{Bellman1957} and Koiliaris and Xu's deterministic $\tilde{O}(\sqrt{n} t)$ algorithm~\cite{KoiliarisXu2019} already run deterministically in $< 2^{0.5 n}$ time; thus derandomization becomes genuinely non-trivial at $t \ge 2^{0.500 n}$ (where both DP and Horowitz--Sahni / Liu~\cite{Liu2026} require $\Omega(2^{0.500 n})$ time). We prove that \textbf{100\% of LSF block-table randomness is eliminable deterministically in $2^{O(\sqrt{n})}$ time}, and that total randomness of all zero-alias bounded-sum algorithms collapses exponentially from $O(n 2^{0.474 n})$ bits down to \textbf{$O(n \log n)$ bits}, before proving five unconditional barriers showing why full deterministic $< 2^{0.5 n}$ Subset Sum remains open.
 
-\subsection{$2^{O(\sqrt{n})}$-Time Deterministic Elimination of LSF Block Tables}
+\subsection{\texorpdfstring{$2^{O(\sqrt{n})}$}{2\^{}(O(sqrt(n)))}-Time Deterministic Elimination of LSF Block Tables}
 \label{subsec:det-tables}
 
 \begin{theorem}[Deterministic Block LSF Tables with Zero Coverage Failure]
@@ -644,7 +644,7 @@ Since $\log_2 f_*$ and $\log_2 g_*$ have bounded Lipschitz constant $L_{\mathrm{
 Because the union of these doubly-exponentially rare bad events over all $M^{2 d_j} + 2 M^{d_j} = 2^{O(\sqrt{n})}$ objects has total probability $< 1$, the deterministic method of conditional expectations using the MGF potential $2^{-2 M_{\mathrm{cap}}} 2^{\mathrm{load}_t} (1 + p)^{R_j - t}$ (computable in $O(1)$ per $(\tilde{y}, \theta)$) selects $\mathcal{T}_j$ deterministically in $R_j (M + 1)^{d_j} M^{2 d_j} = 2^{O(\sqrt{n})}$ time. Finally, for every fixed table $\theta_r \in (\{*\} \cup [M])^{d_j}$ regardless of its $*$ support, $\EE_{\tilde{y}}[2^{S_{\mathrm{hi}}(\tilde{y}, \theta_r)}] = 1$ on $[M]^{d_j}$, so Markov's inequality gives $\Pr_{\tilde{y}}[\tilde{y} \text{ passes } \theta_r] \le 2^{-(\alpha A_j - 4\epsilon) d_j}$ universally; multiplying by the deterministic load bound $2 M_{\mathrm{cap}}^{\mathrm{lo}}$ proves part~(3).
 \end{proof}
 
-\subsection{Randomness Collapse from $O(n 2^{0.474 n})$ Bits to $O(n \log n)$ Bits}
+\subsection{Randomness Collapse from \texorpdfstring{$O(n 2^{0.474 n})$}{O(n 2\^{}(0.474 n))} Bits to \texorpdfstring{$O(n \log n)$}{O(n log n)} Bits}
 \label{subsec:randomness-collapse}
 
 We now collapse the total randomness of every zero-alias bounded-sum algorithm in Sections~\ref{sec:asym-ddim} and~\ref{sec:qary} (\texttt{GS-500}, \texttt{GS-CAP}, \texttt{GS-400}, \texttt{GS-300}, all four $d$-dim optimization corollaries of Theorem~\ref{thm:ddim-corollaries}, and \texttt{Q3/Q4-HALF/CAP}) from $O(n 2^{\tau n})$ bits down to \textbf{$O(n \log n)$ bits}. Crucially, our construction resolves three subtle pitfalls: avoiding prime search in match sampling, controlling the Wiener norm $\|f_*\|_A$ in $\EE_\phi[L_\pi]$ over a prime field $\FF_q$ (not composite $\ZZ/2^m\ZZ$), and avoiding $O(n \log^2 n)$ bits during binary search.
@@ -718,7 +718,7 @@ The following obstructions hold unconditionally:
 
 We now establish a unified information-theoretic and Mahler-measure obstruction theory answering four structural questions: (i)~what is the ultimate limit of $K$-way LSF ($K \ge 2$, $M = \infty$)? (ii)~why is $K = 2$ uniquely optimal among all $K$-way splittings, and why do linear implicit-alias tricks fail? (iii)~which 3-element integer alphabets $C \subset \ZZ$ admit Fourier-LSF below $3^{n/2}$? and (iv)~why does Fourier-LSF unconditionally fail to beat $k^{n/2}$ for $k$-Way Number Partitioning for \emph{every} $k \ge 3$?
 
-\subsection{Universal $K$-Way Sanov Floor ($K \ge 2$, $M = \infty$) and the 2-Line $c \ge 1$ Mahler-Measure Floor}
+\subsection{Universal \texorpdfstring{$K$}{K}-Way Sanov Floor (\texorpdfstring{$K \ge 2$, $M = \infty$}{K >= 2, M = infinity}) and the 2-Line \texorpdfstring{$c \ge 1$}{c >= 1} Mahler-Measure Floor}
 \label{subsec:kway-sanov}
 
 Let $X \sim \mu$ on any compact torus $\TT^r$ (with normalized Haar measure $dx$), and consider any $K$-way LSF splitting ($K \ge 2$) of frequency angles into $K$ digits $(Y_1, \dots, Y_K) \in (\TT^r)^K$ with $Y_1 + \dots + Y_K = X$ (where $(Y_1, \dots, Y_{K-1})$ are uniform on $(\TT^r)^{K-1}$ independent of $X$ via random phases), together with an arbitrary (possibly non-shift-invariant, infinite-family $M = \infty$) table label $\Theta$ with prior $q(\theta)$ and test densities $f_s(y_s, \theta)$ normalized \emph{in the digit variable} so that
@@ -766,7 +766,7 @@ while $D = \EE[\log_2 (dP_{Y_1,\dots,Y_K, \Theta} / d(P_{Y_1,\dots,Y_K} \otimes 
 \end{align*}
 because conditional differential entropy is subadditive: $h(Y_1, \dots, Y_K \mid \Theta) \le \sum_{s=1}^K h(Y_s \mid \Theta)$. By Sanov's theorem, empirical types $\mu$ with $\KL(\mu) \le \Delta = \eta - \tau$ have $N_\mu = 2^{(\eta - \KL(\mu))n} \gg 2^{\tau n}$, contributing MSE at least $2^{(\EE_\mu[\log_2 |F|^2] - 2\KL(\mu) + \Delta - \eta)n}$. Taking the Lagrangian dual with multiplier $\lambda \ge 0$ for the constraint $\KL(\mu) \le \Delta$ and setting $c := 1 + \lambda \ge 1$ yields \eqref{eq:sanov-dual} via the Donsker--Varadhan variational formula. For binary $F_2(x)$, $L(p) = \log_2 \big(\Gamma(2p + 1)/\Gamma(p + 1)^2\big)$ gives the three numerical values in part~(1).
 
-For part~(2), if $\Delta = \eta - \tau = 0$ (full FFT, no LSF), then $\tau = \eta \ge \min(\eta, m_0)$. If $\Delta > 0$, then $S(\Delta) \le \eta$ requires $\exists c \ge 1$ with $c(\eta - \tau) + (c + 1) L(1/(c + 1)) \le \eta$. Setting $p := 1/(c + 1) \in (0, 1/2]$, we have $1 - 2p \ge 0$, $L(p) = \log_2 \EE[|F|^{2p}] \ge p\,\EE[\log_2 |F|^2] = p m_0$ by Jensen's inequality, and $\eta \ge c\Delta + L(p)/p \ge m_0$. Rearranging gives the 2-line proof:
+For part~(2), if $\Delta = \eta - \tau = 0$ (full FFT, no LSF), then $\tau = \eta \ge \min(\eta, m_0)$. If $\Delta > 0$, note that $c \mapsto c\Delta + (c + 1) L(1/(c + 1))$ is continuous on $[1, \infty)$ and tends to $+\infty$ as $c \to \infty$ (since Jensen's inequality gives $(c + 1) L(1/(c + 1)) \ge m_0$), so the infimum in \eqref{eq:sanov-dual} is attained at some finite $c \ge 1$; hence $S(\Delta) \le \eta$ yields $c \ge 1$ with $c(\eta - \tau) + (c + 1) L(1/(c + 1)) \le \eta$. Setting $p := 1/(c + 1) \in (0, 1/2]$, we have $1 - 2p \ge 0$, $L(p) = \log_2 \EE[|F|^{2p}] \ge p\,\EE[\log_2 |F|^2] = p m_0$ by Jensen's inequality, and $\eta \ge c\Delta + L(p)/p \ge m_0$. Rearranging gives the 2-line proof:
 \[
   \tau \ge \frac{(1 - 2p)\eta + L(p)}{1 - p} \ge \frac{(1 - 2p) m_0 + p m_0}{1 - p} = m_0 \ge \min(\eta, m_0). \qedhere
 \]
@@ -774,7 +774,7 @@ For part~(2), if $\Delta = \eta - \tau = 0$ (full FFT, no LSF), then $\tau = \et
 
 As immediate consequences of \eqref{eq:mahler-floor}, blocking binary variables into pairs ($B = 2$ independent or Hadamard-transformed) raises $m_0$ to $0.6155$ (independent) and $0.8413$ (Hadamard) (and even relaxing $c \ge 0$ yields global minima $0.617$ and $0.842$, strictly $> 0.500$). Moreover, for parity-trapped hard-core instances $K_{c,k}$ ($a_i = x_i + 2 M_0$ for $1 \le i \le k$, $a_{k+1} = x_{k+1} + (2k + 1) M_0$, $a_i = x_i$ for $i > k + 1$, $t = t_x + (2k + 2) M_0$), one has $0 < \max a_i < t < \sum a_i$, zero $\{0, 1\}^n$ solutions by parity/size of $M_0$-coefficients, zero half-deficiency $d(H) = 0$, and $2^{(1.12256 - c)n}$ overlapping $\{0, 1, 2\}$ Howgrave-Graham--Joux pairs.
 
-\subsection{Closed-Form $K = 2$ Uniqueness $W_K$ Theorem and Implicit-Alias Barriers}
+\subsection{Closed-Form \texorpdfstring{$K = 2$}{K = 2} Uniqueness \texorpdfstring{$W_K$}{W\_K} Theorem and Implicit-Alias Barriers}
 \label{subsec:k2-unique}
 
 Theorem~\ref{thm:kway-sanov} proves that $K \ge 3$ cannot beat the universal Sanov floor; we now prove why $K \ge 3$ is in fact \emph{strictly worse} than $K = 2$ by a closed-form quadratic divergence in $K$.
@@ -834,7 +834,7 @@ For an arbitrary 3-element integer alphabet $C = \{c_0, c_1, c_2\} \subset \ZZ$ 
 \label{thm:barrier-m1}
 Let $C = \{c_0, c_1, c_2\} \subset \ZZ$ ($c_0 < c_1 < c_2$) be any 3-element integer alphabet with generating polynomial $P_C(z) = z^{c_0} + z^{c_1} + z^{c_2}$.
 \begin{enumerate}[leftmargin=*,nosep,topsep=3pt]
-  \item \textbf{Arithmetic Progression ($c_2 - c_1 = c_1 - c_0 = d$):} $P_C(z) = z^{c_0}(1 + z^d + z^{2d})$ is cyclotomic ($M(P_C) = 1$, $m_0(C) = 0$), and $C$-Subset Sum reduces affinely to $\{0, 1, 2\}^n$, solved in $O(1.66942^n)$ (bounded-sum) and $O_c(1.71368^n) \ll 3^{n/2}$ (arbitrary $n^c$-bit worst-case) by Theorems~\ref{thm:qary-all} and~\ref{thm:qary-bounded}.
+  \item \textbf{Arithmetic Progression ($c_2 - c_1 = c_1 - c_0 = d$):} $P_C(z) = z^{c_0}(1 + z^d + z^{2d})$ is cyclotomic ($M(P_C) = 1$, $m_0(C) = 0$), and $C$-Subset Sum reduces affinely to $\{0, 1, 2\}^n$, solved in $O(1.66943^n)$ (bounded-sum) and $O_c(1.71369^n) \ll 3^{n/2}$ (arbitrary $n^c$-bit worst-case) by Theorems~\ref{thm:qary-all} and~\ref{thm:qary-bounded}.
   \item \textbf{Non-Arithmetic Progression ($c_2 - c_1 \neq c_1 - c_0$):} Every $K$-way Fourier-LSF scheme ($K \ge 2$, $M = \infty$) satisfies $\tau \ge \min(\eta, m_0(C))$ for all $\eta > 0$, with exact \texttt{Fraction}-certified bound
   \begin{equation}
     m_0(C) = 2\log_2 M(P_C) \ge 2\log_2 \theta_0 > 0.81137034 > 0.81137 > 0.79248125 = \frac{1}{2}\log_2 3,
@@ -857,7 +857,7 @@ directly certifying $2\log_2 \theta_0 > \frac{1}{2}\log_2 3$ (and exact rational
 The dichotomy reflects cyclotomicity, not merely arithmetic progressions: for every $d \ge 1$, the symmetric non-zero alphabet $C = \{-d, \dots, d\} \setminus \{0\}$ has generating polynomial $P_C(z) = z^{-d}(1 + z + \dots + z^{d-1})(1 + z^{d+1})$, which \emph{is} cyclotomic ($M(P_C) = 1$, $m_0(C) = 0$); for instance, $C = \{-2, -1, 1, 2\}$ achieves Sanov floor $\tau_{\mathrm{Sanov}} = 0.94228 < 1.000 = \frac{1}{2}\log_2 4$.
 \end{remark}
 
-\subsection{Barriers~M2 and~M3: Unconditional $m_0^{(k)} > \frac{1}{2}\log_2 k$ for All $k \ge 3$ $k$-Way Number Partitioning}
+\subsection{Barriers~M2 and~M3: Unconditional \texorpdfstring{$m_0^{(k)} > \frac{1}{2}\log_2 k$}{m\_0\^{}(k) > (1/2) log\_2 k} for All \texorpdfstring{$k \ge 3$}{k >= 3} \texorpdfstring{$k$}{k}-Way Number Partitioning}
 \label{subsec:barrier-m2-m3}
 
 In $k$-Way Number Partitioning ($k \ge 3$), one seeks a partition $A_1 \cup \dots \cup A_k = [n]$ with $\sum_{i \in A_1} a_i = \dots = \sum_{i \in A_k} a_i = S/k$. Meet-in-the-middle takes $O^*(k^{n/2}) = O^*(2^{(\frac{1}{2}\log_2 k)n})$ time. The natural $(k - 1)$-dimensional Fourier-LSF encoding places each item in one of $k$ bins via the character $F_k(\theta_1, \dots, \theta_{k-1}) := 1 + \sum_{j=1}^{k-1} e^{i\theta_j}$ on $\TT^{k-1}$, with log-squared Mahler measure $m_0^{(k)} := \EE_{\TT^{k-1}}[\log_2 |F_k|^2]$. Integrating out $\theta_{k-1}$ via 1-variable Jensen's formula ($\int_{\TT} \log_2 |w + e^{i\theta}|^2\,d\theta = \max(0, \log_2 |w|^2)$) immediately yields two structural identities:
@@ -871,9 +871,9 @@ In $k$-Way Number Partitioning ($k \ge 3$), one seeks a partition $A_1 \cup \dot
 \label{thm:barrier-m2}
 For $k = 3$:
 \begin{enumerate}[leftmargin=*,nosep,topsep=3pt]
-  \item \textbf{Direct 2D Fourier-LSF:} By \eqref{eq:jensen-kway}, $m_0^{(3)} = \frac{1}{\pi}\int_0^{2\pi/3} \log_2(2 + 2\cos t)\,dt = \frac{3\sqrt{3}}{2\pi\ln 2} L(2, \chi_{-3}) = 0.93215813\dots$. An exact 256-panel monotone right Riemann sum in \texttt{fractions.Fraction} certifies $m_0^{(3)} \ge 0.92956268 > 0.79248125 = \frac{1}{2}\log_2 3$ (base $1.90813^n \gg 1.73205^n$).
-  \item \textbf{Correlated-Phase Trap:} Correlating phases via $\phi_{i,2} = 2\phi_{i,1}$ yields $|1 + e^{i(\phi_i + u_i)} + e^{i(2\phi_i + v_i)}| = |2\cos\psi_i + e^{i\delta_i}|$ ($\psi_i = \phi_i + v_i/2$, $\delta_i = u_i - v_i/2$). Since $(\psi, \delta) \mapsto (\psi + \delta, 2\psi)$ is a $2$-to-$1$ measure-preserving covering of $\TT^2$ (Jacobian determinant $-2$), the $\TT^2$-average stays identically Smyth's $0.932158$, while worst-case frequencies with $\delta_i = \pi/2$ satisfy $|2\cos\psi + i|^2 = 3 + 2\cos(2\psi) = |\varphi + \varphi^{-1} e^{2i\psi}|^2$ ($\varphi = (1+\sqrt{5})/2$), blowing up to $2\log_2 \varphi = 1.38848383 \gg 0.792481$.
-  \item \textbf{1D Sparse Encoding $\{0, 1, M\}$ ($M > S$):} Blocked unconditionally above $0.81137 > \frac{1}{2}\log_2 3$ for every $M \ge 3$ by Theorem~\ref{thm:barrier-m1}, converging to Smyth's $0.932158$ as $M \to \infty$ by Lawton's theorem~\cite{Lawton1983}.
+  \item \textbf{Direct 2D Fourier-LSF:} By \eqref{eq:jensen-kway}, $m_0^{(3)} = \frac{1}{\pi}\int_0^{2\pi/3} \log_2(2 + 2\cos t)\,dt = \frac{3\sqrt{3}}{2\pi\ln 2} L(2, \chi_{-3}) = 0.93217128\dots$ (true base $2^{m_0^{(3)}} \approx 1.90815^n \gg 1.73205^n$). An exact 256-panel monotone right Riemann sum in \code{fractions.Fraction} certifies $m_0^{(3)} \ge 0.92956268 > 0.79248125 = \frac{1}{2}\log_2 3$ (certified base $\ge 2^{0.92956 n} > 1.90469^n$).
+  \item \textbf{Correlated-Phase Trap:} Correlating phases via $\phi_{i,2} = 2\phi_{i,1}$ yields $|1 + e^{i(\phi_i + u_i)} + e^{i(2\phi_i + v_i)}| = |2\cos\psi_i + e^{i\delta_i}|$ ($\psi_i = \phi_i + v_i/2$, $\delta_i = u_i - v_i/2$). Since $(\psi, \delta) \mapsto (\psi + \delta, 2\psi)$ is a $2$-to-$1$ measure-preserving covering of $\TT^2$ (Jacobian determinant $-2$), the $\TT^2$-average stays identically Smyth's $0.932171$, while worst-case frequencies with $\delta_i = \pi/2$ satisfy $|2\cos\psi + i|^2 = 3 + 2\cos(2\psi) = |\varphi + \varphi^{-1} e^{2i\psi}|^2$ ($\varphi = (1+\sqrt{5})/2$), blowing up to $2\log_2 \varphi = 1.38848383 \gg 0.792481$.
+  \item \textbf{1D Sparse Encoding $\{0, 1, M\}$ ($M > S$):} Blocked unconditionally above $0.81137 > \frac{1}{2}\log_2 3$ for every $M \ge 3$ by Theorem~\ref{thm:barrier-m1}, converging to Smyth's $0.932171$ as $M \to \infty$ by Lawton's theorem~\cite{Lawton1983}.
 \end{enumerate}
 \end{theorem}
 
@@ -913,65 +913,65 @@ Combining both intervals gives, for every $k \ge 6$:
 \begin{equation}
   \EE\!\big[|F_k|^{-1/2}\big] \le E_{\mathrm{ub}}(k) := \frac{\Gamma(3/4)}{k^{1/4}} + \frac{\sqrt{2}\,\Gamma(3/4)}{\Gamma(1/4)} \cdot \frac{0.85^k \cdot 2^{(1 - k)/2}}{(k - 1)/2}.
 \end{equation}
-Certifying $\Gamma(3/4) = \frac{4}{3}\int_0^\infty t^{3/4} e^{-t}\,dt \le 1.226413$ (exact 512-steps/unit monotone grid on $[0, 14]$ peaking at exact grid point $t = 3/4$, plus tail $\int_{14}^\infty t^{3/4} e^{-t}\,dt < 15 e^{-14}$) and $\Gamma(1/4) = \pi\sqrt{2}/\Gamma(3/4) \ge 3.622664$ in pure \texttt{Fraction} arithmetic yields $m_0^{(6)} \ge -4\log_2 E_{\mathrm{ub}}(6) \ge 1.313912 > 1.292481 = \frac{1}{2}\log_2 6$. Finally, since $m_0^{(k)} > \frac{1}{2}\log_2 k \iff E_{\mathrm{ub}}(k) \cdot k^{1/8} < 1$, we check $E_{\mathrm{ub}}(6) \cdot 6^{1/8} < 1$ directly and observe that the leading term $\Gamma(3/4) k^{-1/8}$ decreases strictly while the tail term multiplied by $k^{1/8}$ has step ratio $\le (0.85/\sqrt{2}) \cdot (7/6) \le 0.7012 < 1$ for all $k \ge 6$. Hence $m_0^{(k)} > \frac{1}{2}\log_2 k$ holds for every integer $k \ge 3$.
+Certifying $\Gamma(3/4) = \frac{4}{3}\int_0^\infty t^{3/4} e^{-t}\,dt \le 1.226413$ (exact 512-steps/unit monotone grid on $[0, 14]$ peaking at exact grid point $t = 3/4$, plus tail $\int_{14}^\infty t^{3/4} e^{-t}\,dt < 15 e^{-14}$) and $\Gamma(1/4) = \pi\sqrt{2}/\Gamma(3/4) \ge 3.622664$ in pure \texttt{Fraction} arithmetic yields $m_0^{(6)} \ge -4\log_2 E_{\mathrm{ub}}(6) \ge 1.313912 > 1.292481 = \frac{1}{2}\log_2 6$. Finally, since $m_0^{(k)} > \frac{1}{2}\log_2 k \iff E_{\mathrm{ub}}(k) \cdot k^{1/8} < 1$, we check $E_{\mathrm{ub}}(6) \cdot 6^{1/8} < 1$ directly and observe that the leading term $\Gamma(3/4) k^{-1/8}$ decreases strictly while the tail term multiplied by $k^{1/8}$ has step ratio $\le (0.85/\sqrt{2}) \cdot (7/6) \le 0.7013 < 1$ for all $k \ge 6$. Hence $m_0^{(k)} > \frac{1}{2}\log_2 k$ holds for every integer $k \ge 3$.
 \end{proof}
 
 % ============================================================================
-\section{End-to-End Pure-Kernel Lean~4.36.0 Formalization (\texttt{pr5\_subset\_sum\_product\_0488}) and Verification Artifact Map}
+\section{End-to-End Pure-Kernel Lean~4.36.0 Formalization and Verification Artifact Map}
 \label{sec:lean}
 % ============================================================================
 
-To establish an unconditional machine-checked anchor for the Fourier-LSF paradigm, we formalized the full mathematical proof and functional specification of randomized $O_c(2^{0.48885 n})$ worst-case binary Subset Sum and factoring-free Exact Subset Product, together with the explicit-alias Sanov barrier ($\tau \ge 0.4798$), in \textbf{Lean~4.36.0} (\texttt{pr5\_subset\_sum\_product\_0488}).
+To establish an unconditional machine-checked anchor for the Fourier-LSF paradigm, we formalized the full mathematical proof and functional specification of randomized $O_c(2^{0.48885 n})$ worst-case binary Subset Sum and factoring-free Exact Subset Product, together with the explicit-alias Sanov barrier ($\tau \ge 0.4798$), in \textbf{Lean~4.36.0} in the public repository \code{subset-\allowbreak sum-\allowbreak product-\allowbreak fourier-\allowbreak lsf-\allowbreak lean} (release tag \code{v1.0.0}, available at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}).
 
 \subsection{Architectural Overview and Pure-Kernel Hygiene}
 \label{subsec:lean-arch}
 
-The formalization comprises \textbf{27 modules totaling 26{,}790 lines of Lean~4 code} inside \texttt{Papers/subset\_sum\_product\_0488/}, organized into six modular layers:
-\begin{enumerate}[leftmargin=*,nosep,topsep=3pt]
-  \item \textbf{Finite Probability, Isolation, Deficiency, and Prime Collisions (5 modules, 3{,}524~LOC):} \texttt{FiniteProbSpace.lean} (914), \texttt{Isolation.lean} (467), \texttt{Deficiency.lean} (1{,}096), \texttt{PrimeCollisions.lean} (534), and \texttt{PrelimSearch.lean} (513). Defines exact counting probability \texttt{unifProb} on finite nonempty Cartesian product coin spaces, measure-preserving modular pushforwards, MVV isolation, monoid deficiency superadditivity, prime-divisor collision bounds, and Phase~2 preliminary DP plus computable \texttt{findPrimRoot} and \texttt{bsgsDlog}.
-  \item \textbf{Analytic Trapezoid and Boxcar-10 Quadrature Certificate (9 modules, 9{,}759~LOC):} \texttt{AnalyticTrapezoid.lean} (1{,}493), \texttt{DyadInterval.lean} (1{,}133), \texttt{BoxcarBase.lean} (928), \texttt{BoxcarScalars.lean} (1{,}184), \texttt{BoxcarTables.lean} (942), \texttt{BoxcarInnerQuad.lean} (719), \texttt{BoxcarCertificate.lean} (1{,}044), \texttt{BoxcarFiniteCircle.lean} (1{,}119), and \texttt{BoxcarBlocks.lean} (1{,}197). Proves the periodic trapezoidal contour-error theorem and pure-kernel dyadic-interval certification of the degree-10 Boxcar filter ($\kappa = 1.0340$) on the finite circle $\ZZ/Q\ZZ$ and across $B = 10^8$ block discretizations.
-  \item \textbf{Section~5 Alias Extraction Engine (5 modules, 5{,}367~LOC):} \texttt{AliasCore.lean} (1{,}284), \texttt{AliasExtraction.lean} (917), \texttt{AliasEngine.lean} (1{,}276), \texttt{AliasSubsetSum.lean} (1{,}182), and \texttt{AliasSubsetProduct.lean} (708). Formalizes additive and factoring-free multiplicative discrepancies (using exact reduced rationals \texttt{ratVal} via Euclidean $\gcd$, zero factoring), inner/outer MitM candidate extraction, and coin-dependent hard-capped alias work counters.
-  \item \textbf{Phase~5 Boxcar-10 Checksum Estimator and Work Meter (4 modules, 4{,}199~LOC):} \texttt{ChecksumFilter.lean} (1{,}205), \texttt{ChecksumEstimator.lean} (1{,}254), \texttt{ChecksumAlgorithm.lean} (915), and \texttt{ChecksumWork.lean} (825). Formalizes block-pattern filtering, exact vs.\ sampled match evaluation, MSE decay bounds, and coin-dependent hard-capped checksum work counters.
-  \item \textbf{End-to-End Deciders and Main Assembly (3 modules, 2{,}487~LOC):} \texttt{MainAssembly.lean} (725), \texttt{EndToEndSubsetSum.lean} (665), and \texttt{EndToEndSubsetProduct.lean} (1{,}097). Assembles the full 6-phase randomized deciders, joint coin spaces, hard-cutoff Markov error accounting, and flagship theorems.
-  \item \textbf{Machine-Checked Sanov Barrier (1 module, 1{,}454~LOC):} \texttt{SanovBarrier.lean} (1{,}454). Certifies the two-case density witnesses ($1 + \cos x$ for $0 \le c \le 1/2$ and an explicit 160-bin step density for $c > 1/2$) proving that no continuous positive 2-way LSF scheme obeying $\eta \ge 1 - \tau$ can achieve $\tau \le 0.4798$.
+The formalization comprises \textbf{27 modules totaling 26{,}790 lines of Lean~4 code} inside \code{Papers/subset\_sum\_product\_0488/}, organized into six modular layers:
+\begin{enumerate}[leftmargin=*,nosep,topsep=3pt]\raggedright
+  \item \textbf{Finite Probability, Isolation, Deficiency, and Prime Collisions (5~mod., 3{,}524~LOC):} \code{FiniteProbSpace.lean} (914), \code{Isolation.lean} (467), \code{Deficiency.lean} (1{,}096), \code{PrimeCollisions.lean} (534), and \code{PrelimSearch.lean} (513). Defines exact counting probability \code{unifProb} on finite nonempty Cartesian product coin spaces, measure-preserving modular pushforwards, MVV isolation, monoid deficiency superadditivity, prime-divisor collision bounds, and Phase~2 preliminary DP plus computable \code{findPrimRoot} and \code{bsgsDlog}.
+  \item \textbf{Analytic Trapezoid and Boxcar-10 Quadrature Certificate (9~mod., 9{,}759~LOC):} \code{AnalyticTrapezoid.lean} (1{,}493), \code{DyadInterval.lean} (1{,}133), \code{BoxcarBase.lean} (928), \code{BoxcarScalars.lean} (1{,}184), \code{BoxcarTables.lean} (942), \code{BoxcarInnerQuad.lean} (719), \code{BoxcarCertificate.lean} (1{,}044), \code{BoxcarFiniteCircle.lean} (1{,}119), and \code{BoxcarBlocks.lean} (1{,}197). Proves the periodic trapezoidal contour-error theorem and pure-kernel dyadic-interval certification of the degree-10 Boxcar filter ($\kappa = 1.0340$) on the finite circle $\ZZ/Q\ZZ$ and across $B = 10^8$ block discretizations.
+  \item \textbf{Section~5 Alias Extraction Engine (5~mod., 5{,}367~LOC):} \code{AliasCore.lean} (1{,}284), \code{AliasExtraction.lean} (917), \code{AliasEngine.lean} (1{,}276), \code{AliasSubsetSum.lean} (1{,}182), and \code{AliasSubsetProduct.lean} (708). Formalizes additive and factoring-free multiplicative discrepancies (using exact reduced rationals \code{ratVal} via Euclidean $\gcd$, zero factoring), inner/outer MitM candidate extraction, and coin-dependent hard-capped alias work counters.
+  \item \textbf{Phase~5 Boxcar-10 Checksum Estimator and Work Meter (4~mod., 4{,}199~LOC):} \code{ChecksumFilter.lean} (1{,}205), \code{ChecksumEstimator.lean} (1{,}254), \code{ChecksumAlgorithm.lean} (915), and \code{ChecksumWork.lean} (825). Formalizes block-pattern filtering, exact vs.\ sampled match evaluation, MSE decay bounds, and coin-dependent hard-capped checksum work counters.
+  \item \textbf{End-to-End Deciders and Main Assembly (3~mod., 2{,}487~LOC):} \code{MainAssembly.lean} (725), \code{EndToEndSubsetSum.lean} (665), and \code{EndToEndSubsetProduct.lean} (1{,}097). Assembles the full 6-phase randomized deciders, joint coin spaces, hard-cutoff Markov error accounting, and flagship theorems.
+  \item \textbf{Machine-Checked Sanov Barrier (1~mod., 1{,}454~LOC):} \code{SanovBarrier.lean} (1{,}454). Certifies the two-case density witnesses ($1 + \cos x$ for $0 \le c \le 1/2$ and an explicit 160-bin step density for $c > 1/2$) proving that no continuous positive 2-way LSF scheme obeying $\eta \ge 1 - \tau$ can achieve $\tau \le 0.4798$.
 \end{enumerate}
 
-Static audit across all 27 files confirms \textbf{zero} occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{@[extern}. Moreover, \texttt{SubsetSumHasSolution} and \texttt{SubsetProductHasSolution} never appear inside either decider or any helper they invoke (zero oracle leakage). Read-only kernel verification via \texttt{\#print axioms} in Lean~4.36.0 confirms that all nine flagship theorems:
+Static audit across all 27 files confirms \textbf{zero} occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, \code{unsafe}, \code{implemented\_by}, or \code{@[extern]}. Neither \code{SubsetSum\allowbreak HasSolution} nor \code{SubsetProduct\allowbreak HasSolution} appears inside either decider or any helper they invoke (zero oracle leakage). Read-only kernel verification via \code{\#print axioms} in Lean~4.36.0 confirms that all nine flagship theorems:
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item \texttt{\small endToEnd\_worstCase\_subsetSum\_048885}, \texttt{\small subsetSumDecider\_worstCase\_work}, \texttt{\small subsetSumDecider\_correct\_prob\_ge}, \texttt{\small worstCase\_subsetSum\_048885};
-  \item \texttt{\small endToEnd\_worstCase\_subsetProduct\_048885\_noFactoring}, \texttt{\small subsetProductDecider\_worstCase\_work}, \texttt{\small subsetProductDecider\_correct\_prob\_ge}, \texttt{\small worstCase\_subsetProduct\_048885\_noFactoring};
-  \item \texttt{\small explicit\_alias\_sanov\_barrier} (and \texttt{\small explicit\_alias\_sanov\_barrier\_twoWayLSF})
+  \item \raggedright \code{\small endToEnd\_worstCase\_subsetSum\_048885}, \code{\small subsetSumDecider\_worstCase\_work}, \code{\small subsetSumDecider\_correct\_prob\_ge}, \code{\small worstCase\_subsetSum\_048885};
+  \item \raggedright \code{\small endToEnd\_worstCase\_subsetProduct\_048885\_noFactoring}, \code{\small subsetProductDecider\_worstCase\_work}, \code{\small subsetProductDecider\_correct\_prob\_ge}, \code{\small worstCase\_subsetProduct\_048885\_noFactoring};
+  \item \raggedright \code{\small explicit\_alias\_sanov\_barrier} (and \code{\small explicit\_alias\_sanov\_barrier\_twoWayLSF})
 \end{itemize}
-depend strictly on the standard foundational axioms \texttt{\small [propext, Classical.choice, Quot.sound]} (with zero \texttt{sorryAx}, \texttt{Lean.ofReduceBool}, or \texttt{Lean.trustCompiler}).
+depend strictly on the standard foundational axioms \code{\small [propext, Classical.choice, Quot.sound]} (with zero \code{sorryAx}, \code{Lean.ofReduceBool}, or \code{Lean.trustCompiler}).
 
 \subsection{Formalized Flagship Theorems, Coin Spaces, and Exact Error Budgets}
 \label{subsec:lean-theorems}
 
-On explicit nonempty finite Cartesian product coin spaces \texttt{SubsetSumCoins} and \texttt{SubsetProductCoins} (parameterized by $n$), equipped with exact counting probability
+On explicit nonempty finite Cartesian product coin spaces \code{SubsetSumCoins} and \code{SubsetProductCoins} (both parameterized by $n$), equipped with exact counting probability
 \[
-  \texttt{unifProb}(E) := |\{\omega \in \Omega : E(\omega)\}| / |\Omega|
+  \code{unifProb}(E) := |\{\omega \in \Omega : E(\omega)\}| / |\Omega|
 \]
 (where dependent-modulus coins on $\ZZ/P\ZZ$, $\ZZ/(P - 1)\ZZ \times \ZZ/(12 n^2 + 1)\ZZ$, $(\ZZ/P\ZZ)^\times$, and $\mathrm{Fin}\,|M|$ are realized by exact measure-preserving modular pushforwards from product moduli), the Lean kernel proves:
 
-\begin{theorem}[Lean~4.36.0: \texttt{endToEnd\_worstCase\_subsetSum\_048885}]
+\begin{theorem}[Lean~4.36.0: \code{endToEnd\_worstCase\_subsetSum\_048885}]
 \label{thm:lean-ss}
-For every $c \in \NN$, there exist $n_0 \in \NN$ and $C > 0$ such that for all $n \ge n_0$, all $b \le n^c$, and every \texttt{SubsetSumInstance n b} instance \texttt{inst}:
+For every $c \in \NN$, there exist $n_0 \in \NN$ and $C > 0$ such that for all $n \ge n_0$, all $b \le n^c$, and every \code{SubsetSumInstance n b} instance \code{inst}:
 \begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
-  \item for every coin tuple $\omega \in \texttt{SubsetSumCoins n}$, $0 \le \texttt{subsetSumWork c inst }\omega \le C \cdot 2^{0.48885 n}$ (in fact, the work bound holds for all $n \ge 500$ and all $b \in \NN$);
-  \item $\texttt{unifProb}(\{\omega : \texttt{subsetSumDecider c inst }\omega = \texttt{SubsetSumHasSolution inst}\}) \ge 5/6$.
+  \item for every coin tuple $\omega \in \code{SubsetSumCoins n}$, $0 \le \code{subsetSumWork c inst }\omega \le C \cdot 2^{0.48885 n}$ (in fact, the work bound holds for all $n \ge 500$ and all $b \in \NN$);
+  \item $\code{unifProb}(\{\omega : \code{subsetSumDecider c inst }\omega = \code{SubsetSumHasSolution inst}\}) \ge 5/6$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Lean~4.36.0: \texttt{endToEnd\_worstCase\_subsetProduct\_048885\_noFactoring}]
+\begin{theorem}[Lean~4.36.0: \code{endToEnd\_worstCase\_subsetProduct\_048885\_noFactoring}]
 \label{thm:lean-sp}
-For every $c \in \NN$, there exist $n_0 \in \NN$ and $C > 0$ such that for all $n \ge n_0$, all $b \le n^c$, and every positive-integer \texttt{SubsetProductInstance n b} instance \texttt{inst} (with zero factoring of $a_i$ or $t$):
+For every $c \in \NN$, there exist $n_0 \in \NN$ and $C > 0$ such that for all $n \ge n_0$, all $b \le n^c$, and every positive-integer \code{SubsetProductInstance n b} instance \code{inst} (with zero factoring of $a_i$ or $t$):
 \begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
-  \item for every coin tuple $\omega \in \texttt{SubsetProductCoins n}$, $0 \le \texttt{subsetProductWork c inst }\omega \le C \cdot 2^{0.48885 n}$ (holding for all $n \ge 500$ and all $b \in \NN$);
-  \item $\texttt{unifProb}(\{\omega : \texttt{subsetProductDecider c inst }\omega = \texttt{SubsetProductHasSolution inst}\}) \ge 5/6$.
+  \item for every coin tuple $\omega \in \code{SubsetProductCoins n}$, $0 \le \code{subsetProductWork c inst }\omega \le C \cdot 2^{0.48885 n}$ (holding for all $n \ge 500$ and all $b \in \NN$);
+  \item $\code{unifProb}(\{\omega : \code{subsetProductDecider c inst }\omega = \code{SubsetProductHasSolution inst}\}) \ge 5/6$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Lean~4.36.0: \texttt{explicit\_alias\_sanov\_barrier\_twoWayLSF}]
+\begin{theorem}[Lean~4.36.0: \code{explicit\_alias\_sanov\_barrier\_twoWayLSF}]
 \label{thm:lean-sanov}
 For all $0 < \tau \le 0.4798$, all $\eta \ge 1 - \tau$, all $c \ge 0$, and every continuous positive 2-way LSF triple $(f_*, g_*, K)$ on $\TT$ with unit circle averages and continuous gain function $u$,
 \[
@@ -979,21 +979,21 @@ For all $0 < \tau \le 0.4798$, all $\eta \ge 1 - \tau$, all $c \ge 0$, and every
 \]
 \end{theorem}
 
-Both Phases~4 and~5 in Lean enforce hard budget cutoffs (\texttt{aliasWorkCap} and \texttt{chkWorkCap}): exceeding either cap triggers an explicit abort outputting \texttt{false}, which is rigorously charged as an error event via Markov's inequality in the correctness proof. The exact machine-checked union-bound error budgets are:
+Both Phases~4 and~5 in Lean enforce hard budget cutoffs (\code{aliasWorkCap} and \code{chkWorkCap}): exceeding either cap triggers an explicit abort outputting \code{false}, which is rigorously charged as an error event via Markov's inequality in the correctness proof (where \code{BadChk} combines both the Phase~5 work-cap abort and checksum estimation error into a single $1/32$ event). The exact machine-checked union-bound error budgets in \code{EndToEndSubsetSum.lean} and \code{EndToEndSubsetProduct.lean} are:
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item \textbf{Subset Sum (low deficiency):} $\frac{1}{12}$ (Isolation) $+ \frac{1}{192}$ (GoodPrime) $+ \frac{1}{48}$ (AliasWork abort) $+ \frac{1}{96}$ (AliasMiss) $+ \frac{1}{96}$ (ChkWork abort) $+ \frac{1}{32}$ (ChkEst) $= \frac{31}{192} \approx 0.1615 < \frac{1}{6}$. (High deficiency: $\le \frac{1}{48} < \frac{1}{6}$.)
-  \item \textbf{Subset Product (low deficiency):} $\frac{1}{12}$ (Isolation) $+ \frac{1}{192}$ (GoodPrime) $+ \frac{1}{192}$ (PrimRoot) $+ \frac{1}{48}$ (AliasWork abort) $+ \frac{1}{96}$ (AliasMiss) $+ \frac{1}{96}$ (ChkWork abort) $+ \frac{1}{32}$ (ChkEst) $= \frac{32}{192} = \frac{1}{6}$ (exact!). (High deficiency: $\le \frac{1}{48} < \frac{1}{6}$.)
+  \item \textbf{Subset Sum (low deficiency):} $\frac{1}{12}$ (Isolation) $+ \frac{1}{192}$ (GoodPrime) $+ \frac{1}{48}$ (AliasWork abort) $+ \frac{1}{96}$ (AliasMiss) $+ \frac{1}{32}$ (BadChk: ChkWork abort $\lor$ ChkEst) $= \frac{29}{192} \approx 0.1510 < \frac{1}{6}$. (High deficiency: $\le \frac{1}{48} < \frac{1}{6}$.)
+  \item \textbf{Subset Product (low deficiency):} $\frac{1}{12}$ (Isolation) $+ \frac{1}{192}$ (GoodPrime) $+ \frac{1}{192}$ (PrimRoot) $+ \frac{1}{48}$ (AliasWork abort) $+ \frac{1}{96}$ (AliasMiss) $+ \frac{1}{32}$ (BadChk: ChkWork abort $\lor$ ChkEst) $= \frac{30}{192} = \frac{5}{32} = 0.15625 < \frac{1}{6}$. (High deficiency: $\le \frac{1}{48} < \frac{1}{6}$.)
 \end{itemize}
 All boundary cases ($t = 0$, $a_i = 0$ in Subset Sum, $a_i = 1$, arbitrary duplicate weights, and large targets $t \ge 2^b$) are handled cleanly without distinctness assumptions.
 
 \subsection{Transparent Scope Boundary: Functional Specification + Work Meter vs.\ Executable Word-RAM}
 \label{subsec:lean-scope}
 
-In accordance with rigorous formal-verification standards, we state clearly what Theorems~\ref{thm:lean-ss} and~\ref{thm:lean-sp} do and do \emph{not} formalize: \texttt{subsetSumDecider} and \texttt{subsetProductDecider} are \textbf{not} compiled executable word-RAM or Turing-machine programs whose runtime is intrinsically metered by an operational step semantics. Rather, they are mathematically faithful \texttt{noncomputable} functional specifications of the exact randomized algorithms' input-output maps (using standard Lean real/complex inequalities and \texttt{Finset} comprehensions), paired with explicit, coin-dependent arithmetic/data-structure work-counter functions (\texttt{subsetSumWork}, \texttt{subsetProductWork}) that meter the realized intermediate table sizes and match counts on each coin tuple $\omega$. Table~\ref{tab:lean-ram} documents every phase-by-phase correspondence and RAM-realization assumption transparently.
+In accordance with rigorous formal-verification standards, we state clearly what Theorems~\ref{thm:lean-ss} and~\ref{thm:lean-sp} do and do \emph{not} formalize: \code{subsetSumDecider} and \code{subsetProductDecider} are \textbf{not} compiled executable word-RAM or Turing-machine programs whose runtime is intrinsically metered by an operational step semantics. Rather, they are mathematically faithful \code{noncomputable} functional specifications of the exact randomized algorithms' input-output maps (using standard Lean real/complex inequalities and \code{Finset} comprehensions), paired with explicit, coin-dependent arithmetic and data-structure work-counter functions (\code{subsetSumWork}, \code{subsetProductWork}) that meter the realized intermediate table sizes and match counts on each coin tuple $\omega$. Table~\ref{tab:lean-ram} documents every phase-by-phase correspondence and RAM-realization assumption transparently.
 
 \begin{table}[htbp]
 \centering
-\caption{Phase-by-phase audit of the Lean~4.36.0 functional specification, explicit work meter, and word-RAM realization assumptions in \texttt{pr5\_subset\_sum\_product\_0488}.}
+\caption{Phase-by-phase audit of the Lean~4.36.0 functional specification, explicit work meter, and word-RAM realization assumptions in \code{subset-sum-product-fourier-lsf-lean} (\code{v1.0.0}).}
 \label{tab:lean-ram}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -1002,46 +1002,46 @@ In accordance with rigorous formal-verification standards, we state clearly what
 \toprule
 \textbf{Phase} & \textbf{Lean Functional Spec} & \textbf{Lean Work Counter} & \textbf{RAM-Realization Subtlety} \\
 \midrule
-Phase~2 (Prelim DP) & \texttt{prelimSubsetSumDP} / \texttt{ProductDP} builds $S_1, S_2$ via \texttt{powerset.image}, tests $|S_i| \le \texttt{prelimCap}$. & Deterministic cap $4(n+1)(\texttt{prelimCap}+1) \le C\cdot 2^{0.48883 n}$. & Monotonicity of \texttt{monoidSupport} cardinality implies early-abort incremental DP aborts iff final $|S_i| > \texttt{prelimCap}$; sorted/hashed join takes $O(|S_1|+|S_2|)$. \\
-Phase~3 (PrimRoot + BSGS) & Computable \texttt{findPrimRoot} (factors $P-1$, never $a_i, t$) and \texttt{bsgsDlog}. & Charges $O(\sqrt{P})$ factoring of $P-1$, $64(n+1)L_P^2$ root tests, $O(n L_P \sqrt{P}) \le C\cdot 2^{0.2588 n}$. & Lean's \texttt{bsgsDlog} uses \texttt{List.find?} (linear scan); work counter reflects sorted-table / binary-search BSGS on a word-RAM. \\
-Phase~4 (Alias Extraction) & \texttt{aliasListL/R} filter domain directly; \texttt{aliasMatchPairs} filters \texttt{isNonzeroDisc = true}. & Coin-dependent: charges 4 inner MitM tables, realized $|\texttt{aliasCandL/R}|$, and realized $|\texttt{aliasMatchPairs}|$, capped at $2^{0.488845 n}$. & (a) Mathematically $\texttt{aliasListL} \subseteq \texttt{aliasCandL false} \cup \texttt{true}$; (b) skipping $D=0$ pairs in RAM uses exact-key-grouped outer join hashing by $(\texttt{modValF}, \texttt{exactVal})$. \\
-Phase~5 (Boxcar-10 Checksum) & \texttt{chkListA/B} filter over \texttt{splitH/L}; \texttt{chkPatternEst} enumerates exact or draws \texttt{chkNumSamples}. & Coin-dependent: charges \texttt{scanCost}, realized $\sum_\nu (|A_\nu|+|B_\nu|)$, and exact/sampled eval cost, capped at $2^{0.488832 n}$. & RAM inserts directly into passing buckets, prefix-sums nonempty buckets by $|A_\nu|\cdot|B_\nu|$ for $O(\log \texttt{listCost})$ uniform sampling, and computes \texttt{chkMu} in $O(\texttt{mSum})$ via per-block bitmasks. \\
-Phase~6 (Decision) & \texttt{decisionFromEst} cancels \texttt{aliasRes.2 s} from $\hat{V}_s$ and checks $> 1/2$. & Charges $(12n^2+1) + \sum_s (n+1)|\texttt{aliasRes.2 s}|$, bounded by \texttt{aliasWorkCap}. & Exact match to word-RAM data-structure work. \\
+Phase~2 (Prelim DP) & \code{prelimSubsetSumDP} / \code{ProductDP} builds $S_1, S_2$ via \code{powerset.image}, tests $|S_i| \le \code{prelimCap}$. & Deterministic cap $4(n+1)(\code{prelimCap}+1) \le C\cdot 2^{0.48883 n}$. & Monotonicity of \code{monoidSupport} cardinality implies early-abort incremental DP aborts iff final $|S_i| > \code{prelimCap}$; sorted/hashed join takes $O(|S_1|+|S_2|)$. \\
+Phase~3 (PrimRoot + BSGS) & Computable \code{findPrimRoot} (factors $P-1$, never $a_i, t$) and \code{bsgsDlog}. & Charges $O(\sqrt{P})$ factoring of $P-1$, $64(n+1)L_P^2$ root tests, $O(n L_P \sqrt{P}) \le C\cdot 2^{0.2588 n}$. & Lean's \code{bsgsDlog} uses \code{List.find?} (linear scan); work counter reflects sorted-table / binary-search BSGS on a word-RAM. \\
+Phase~4 (Alias Extraction) & \code{aliasListL/R} filter domain directly; \code{aliasMatchPairs} filters \code{isNonzeroDisc = true}. & Coin-dependent: charges 4 inner MitM tables, realized $|\code{aliasCandL/R}|$, and realized $|\code{aliasMatchPairs}|$, capped at $2^{0.488845 n}$. & (a) Mathematically $\code{aliasListL} \subseteq \code{aliasCandL false} \cup \code{aliasCandL true}$; (b) skipping $D=0$ pairs in RAM uses exact-key-grouped outer join hashing by $(\code{modValF}, \code{exactVal})$. \\
+Phase~5 (Boxcar-10 Checksum) & \code{chkListA/B} filter over \code{splitH/L}; \code{chkPatternEst} enumerates exact or draws \code{chkNumSamples}. & Coin-dependent: charges \code{scanCost}, realized $\sum_\nu (|A_\nu|+|B_\nu|)$, and exact/sampled eval cost, capped at $2^{0.488832 n}$. & RAM inserts directly into passing buckets, prefix-sums nonempty buckets by $|A_\nu|\cdot|B_\nu|$ for $O(\log \code{listCost})$ uniform sampling, and computes \code{chkMu} in $O(\code{mSum})$ via per-block bitmasks. \\
+Phase~6 (Decision) & \code{decisionFromEst} cancels \code{aliasRes.2 s} from $\hat{V}_s$ and checks $> 1/2$. & Charges $(12n^2+1) + \sum_s (n+1)|\code{aliasRes.2 s}|$, bounded by \code{aliasWorkCap}. & Exact match to word-RAM data-structure work. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Two additional quantitative scope notes are essential:
 \begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
-  \item \textbf{Arithmetic Operation Model vs.\ Bit Complexity ($b \le n^c$):} In Lean, \texttt{subsetSumWork} and \texttt{subsetProductWork} count arithmetic/data-structure operations ($O(n)$ per entry/match) rather than Turing-machine bit operations; operand bit-length $b \le n^c$ enters \texttt{aliasWorkCap c n} through the prime-collision bound \texttt{aliasBitBound c n = 2n(n\^{}c + 1) + 3n + 6}. Because every phase work cap leaves $\ge 5 \times 10^{-6} n$ exponential headroom below $2^{0.48885 n}$ (Phase~4 cap $2^{0.488845 n}$, Phase~5 cap $2^{0.488832 n}$), multiplying every arithmetic or Euclidean-$\gcd$ rational operation by $\poly(n, b) \le \poly(n^{c+1})$ preserves the asymptotic $O_c(2^{0.48885 n})$ bit-complexity bound identically.
-  \item \textbf{Galactic Asymptotic Threshold $n_0$:} Because \texttt{BoxcarBlocks.lean} sets \texttt{chkBBlk} $= 10^8$ and \texttt{chkGrid} $= 640{,}000{,}002$, the pattern space has $\log_{10}(|\texttt{ChkPat}|) \approx 2.642 \times 10^9$ and the correctness threshold satisfies $n_0 \ge 2.458 \times 10^{26}$ (standard for asymptotic $B = \Theta(1/\epsilon)$ block-discretization proofs, and strictly non-practical).
+  \item \textbf{Arithmetic Operation Model vs.\ Bit Complexity ($b \le n^c$):} In Lean, \code{subsetSumWork} and \code{subsetProductWork} count arithmetic and data-structure operations ($O(n)$ per entry/match) rather than Turing-machine bit operations; operand bit-length $b \le n^c$ enters $\code{aliasWorkCap}\,c\,n$ through the prime-collision bound $\code{aliasBitBound}\,c\,n = 2n(n^c + 1) + 3n + 6$. Because every phase work cap leaves $\ge 5 \times 10^{-6} n$ exponential headroom below $2^{0.48885 n}$ (Phase~4 cap $2^{0.488845 n}$, Phase~5 cap $2^{0.488832 n}$), multiplying every arithmetic or Euclidean-$\gcd$ rational operation by $\poly(n, b) \le \poly(n^{c+1})$ preserves the asymptotic $O_c(2^{0.48885 n})$ bit-complexity bound identically.
+  \item \textbf{Galactic Asymptotic Threshold $n_0$:} Because \code{BoxcarBlocks.lean} sets \code{chkBBlk} $= 10^8$ and \code{chkGrid} $= 640{,}000{,}002$, the pattern space has $\log_{10}(|\code{ChkPat}|) \approx 2.642 \times 10^9$ and the correctness threshold satisfies $n_0 \ge 2.458 \times 10^{26}$ (standard for asymptotic $B = \Theta(1/\epsilon)$ block-discretization proofs, and strictly non-practical).
 \end{enumerate}
 
-\subsection{Complete Verification Provenance Map (Lean~4 vs.\ Exact-\texttt{Fraction} vs.\ End-to-End Suites)}
+\subsection{Complete Verification Provenance Map (Lean~4 vs.\ Exact-\texorpdfstring{\code{Fraction}}{Fraction} vs.\ End-to-End Suites)}
 \label{subsec:artifact-map}
 
-Table~\ref{tab:provenance} maps every technical artifact of this paper to its exact verification script or Lean package, runtime, and verification tier.
+Table~\ref{tab:provenance} maps every technical artifact of this paper (archived in the companion release \code{v1.0.0} at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) to its exact verification script or Lean package, runtime, and verification tier.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete verification artifact map distinguishing pure-kernel Lean~4.36.0 proofs, 100\% exact \texttt{fractions.Fraction} / 80-bit dyadic-integer Python certifiers (zero floating-point assertions), and end-to-end small-$n$ algorithmic verification suites.}
+\caption{Complete verification artifact map distinguishing pure-kernel Lean~4.36.0 proofs, 100\% exact \code{fractions.Fraction} / 80-bit dyadic-integer Python certifiers (zero floating-point assertions), and end-to-end small-$n$ algorithmic verification suites (all 10 scripts in \code{scripts/} of \code{subset-sum-product-fourier-lsf-lean} \code{v1.0.0}).}
 \label{tab:provenance}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}L{3.9cm}L{4.5cm}L{2.9cm}L{4.0cm}@{}}
+\begin{tabular}{@{}L{4.0cm}L{4.4cm}L{2.9cm}L{4.0cm}@{}}
 \toprule
 \textbf{Artifact / Package} & \textbf{Verified Claims} & \textbf{Tier} & \textbf{Check Result} \\
 \midrule
-\texttt{pr5\_subset\_sum\_product\_0488} (27~Lean modules, 26{,}790~LOC) & Thms.~\ref{thm:lean-ss}, \ref{thm:lean-sp}, \ref{thm:lean-sanov} ($0.48885 n$ SS \& factoring-free SP, Sanov $\ge 0.4798$) & \textbf{Lean~4.36.0} & Zero \texttt{sorry}/\texttt{native\_decide}; 9 theorems \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{certify\_b1\_asymmetric\_exact.py} & Table~\ref{tab:binary-certs}: \texttt{GS-500}, \texttt{GS-500Z}, \texttt{GS-CAP}, \texttt{GS-400}, \texttt{GS-300}, \texttt{GS-GEN} (+ Sec.~5) & Exact \texttt{Fraction} ($N{=}128/256$) & Exit~0 ($10.6\text{ s}$), zero float asserts \\
-\texttt{verify\_b2\_ddim\_and\_b3\_subset\_product.py} & Lem.~\ref{lem:ddim-split}, Thms.~\ref{thm:ddim-corollaries}, \ref{thm:subset-product} ($d{=}2,3$ boxes, coordinate-split, CRT, $P_L P_R {=} T_{\mathrm{prod}}$) & End-to-end Python suite & Exit~0; 5{,}000/5{,}000 digit splits; $d{=}2,3$ inv err $\le 6.5 \times 10^{-15}$ \\
-\texttt{verify\_b4\_audit\_fixes.py} & 2D Taylor-binned NUFFT ($p \in \{1,2,3,5,7,50\}$), fixed-$u$ median, $K_{c,k}$, $c \ge 1$ Barrier~3 & End-to-end + Exact \texttt{Fraction} & Exit~0; NUFFT err $\le 7.9 \times 10^{-13}$; fixed-$u$ $1.0067$ vs $0.1167$ \\
-\texttt{verify\_cross\_pollination\_exact.py} + \texttt{GS} H\"older check & Thm.~\ref{thm:d2-slack} (\texttt{Cert~D2-Slack} $0.49925 n$, incl.\ exact $\log_2 I_2(0) \le 0.27732932$), 3-way vs 2-way at $\eta{=}0.5$ & Exact \texttt{Fraction} ($N{=}128$) & Exit~0; H\"older margin $-0.20885 \ll 0$; per-$y$ $P_2^{(y)}$ 200/200 \\
-\texttt{verify\_d1\_derandomization.py} & Thms.~\ref{thm:det-tables}, \ref{thm:randomness-collapse}, \ref{thm:derand-barriers} (det.\ tables, $\FF_{2^m}$/Trace-Weil, $(x,3x,\dots)$, $L^1$ Mahler) & End-to-end + exact analytic & Exit~0; 0/1{,}536 uncovered; Trace-Weil $\FF_{31^2}$ $1.0079$ vs $1.0000$ \\
-\texttt{verify\_d2\_maxss\_knapsack.py} \& \texttt{verify\_d3\_3way\_lsf...py} & Thms.~\ref{thm:pair-heavy}, \ref{thm:k2-unique}, \ref{thm:quotient-collapse} (60-bit Max-SS, $P_{\mathrm{pair\text{-}heavy}}$, $W_K$, quotient collapse) & End-to-end + exact algebraic & Exit~0; 3-way id err $\le 4 \times 10^{-15}$; collapse err $2.9 \times 10^{-14}$ \\
-\texttt{certify\_s3\_qary\_exact.py} & Table~\ref{tab:qary-certs} (all 8 $q$-ary certs + 3 Sec.~5 systems) \& Thms.~\ref{thm:barrier-m1}, \ref{thm:barrier-m2}, \ref{thm:barrier-m3} (Barriers~M1--M3) & Exact \texttt{Fraction} ($N{=}256/384$) & Exit~0 ($44.8\text{ s}$), zero float asserts (AST-verified) \\
-\texttt{verify\_s3\_end\_to\_end\_algorithms.py} & Lem.~\ref{lem:qary-mvv}, Thms.~\ref{thm:qary-alias}--\ref{thm:qary-bounded}, Cor.~\ref{cor:equal-ss} ($q{=}3,4$ alias, \texttt{only\_ones}, 3-way phase trap) & End-to-end Python suite & Exit~0; 50/50 alias instances (2{,}635 aliases, 57{,}942 invalid $P \mid D$) \\
+\code{subset-\allowbreak sum-\allowbreak product-\allowbreak fourier-\allowbreak lsf-\allowbreak lean} (27~Lean modules, 26{,}790~LOC) & Thms.~\ref{thm:lean-ss}, \ref{thm:lean-sp}, \ref{thm:lean-sanov} ($0.48885 n$ SS \& factoring-free SP, Sanov $\ge 0.4798$) & \textbf{Lean~4.36.0} & Zero \code{sorry} / \code{native\_decide}; 9 theorems \code{[propext, Classical.choice, Quot.sound]} \\
+\code{certify\_b1\_asymmetric\_exact.py} & Table~\ref{tab:binary-certs}: \code{GS-500}, \code{GS-500Z}, \code{GS-CAP}, \code{GS-400}, \code{GS-300}, \code{GS-GEN} (+ Sec.~5) & Exact \code{Fraction} ($N{=}128/256$) & Exit~0 ($10.6\text{ s}$), zero float asserts \\
+\code{verify\_b2\_ddim\_and\_b3\_subset\_product.py} & Lem.~\ref{lem:ddim-split}, Thms.~\ref{thm:ddim-corollaries}, \ref{thm:subset-product} ($d{=}2,3$ boxes, coordinate-split, CRT, $P_L P_R {=} T_{\mathrm{prod}}$) & End-to-end Python suite & Exit~0; 5{,}000/5{,}000 digit splits; $d{=}2,3$ inv err $\le 6.5 \times 10^{-15}$ \\
+\code{verify\_b4\_audit\_fixes.py} & 2D Taylor-binned NUFFT ($p \in \{1,2,3,5,7,50\}$), fixed-$u$ median, $K_{c,k}$, $c \ge 1$ Barrier~3 & End-to-end + Exact \code{Fraction} & Exit~0; NUFFT err $\le 7.9 \times 10^{-13}$; fixed-$u$ $1.0067$ vs $0.1167$ \\
+\code{verify\_cross\_pollination\_exact.py} \& \code{certify\_zero\_alias\_sub0474.py} & Thm.~\ref{thm:d2-slack} (\code{Cert~D2-Slack} $0.49925 n$, incl.\ exact $\log_2 I_2(0) \le 0.27732932$), 3-way vs 2-way at $\eta{=}0.5$, \code{ZBOX10} & Exact \code{Fraction} ($N{=}128$) & Exit~0; H\"older margin $-0.20885 \ll 0$; per-$y$ $P_2^{(y)}$ 200/200 \\
+\code{verify\_d1\_derandomization.py} & Thms.~\ref{thm:det-tables}, \ref{thm:randomness-collapse}, \ref{thm:derand-barriers} (det.\ tables, $\FF_{2^m}$/Trace-Weil, $(x,3x,\dots)$, $L^1$ Mahler) & End-to-end + exact analytic & Exit~0; 0/1{,}536 uncovered; Trace-Weil $\FF_{31^2}$ $1.0079$ vs $1.0000$ \\
+\code{verify\_d2\_maxss\_knapsack.py} \& \code{verify\_d3\_3way\_lsf\_and\_implicit\_alias.py} & Thms.~\ref{thm:pair-heavy}, \ref{thm:k2-unique}, \ref{thm:quotient-collapse} (60-bit Max-SS, $P_{\mathrm{pair\text{-}heavy}}$, $W_K$, quotient collapse) & End-to-end + exact algebraic & Exit~0; 3-way id err $\le 4 \times 10^{-15}$; collapse err $2.9 \times 10^{-14}$ \\
+\code{certify\_s3\_qary\_exact.py} & Table~\ref{tab:qary-certs} (all 8 $q$-ary certs + 3 Sec.~5 systems) \& Thms.~\ref{thm:barrier-m1}, \ref{thm:barrier-m2}, \ref{thm:barrier-m3} (Barriers~M1--M3) & Exact \code{Fraction} ($N{=}256/384$) & Exit~0 ($44.8\text{ s}$), zero float asserts (AST-verified) \\
+\code{verify\_s3\_end\_to\_end\_algorithms.py} & Lem.~\ref{lem:qary-mvv}, Thms.~\ref{thm:qary-alias}--\ref{thm:qary-bounded}, Cor.~\ref{cor:equal-ss} ($q{=}3,4$ alias, \code{only\_ones}, 3-way phase trap) & End-to-end Python suite & Exit~0; 50/50 alias instances (2{,}635 aliases, 57{,}942 invalid $P \mid D$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1061,7 +1061,7 @@ Our positive theorems and obstruction barriers sharpen five concrete open proble
 \end{enumerate}
 
 \paragraph{AI-Collaboration Provenance and Acknowledgments.}
-In accordance with HexagonMath transparency standards, the research, proof engineering, exact rational interval certifiers, hostile adversarial audits, and Lean~4.36.0 formalization presented in this work were conducted by Jonas Hertner in structured collaboration with large-language-model mathematical reasoning and formal-verification agents. Every Lean~4.36.0 theorem in \texttt{pr5\_subset\_sum\_product\_0488} is independently machine-checked by the Lean~4.36.0 kernel against standard foundational axioms only, and every rational certificate and algorithmic reduction outside Lean was subjected to independent adversarial mathematical audit and verified by deterministic exact-\texttt{Fraction} and end-to-end Python test suites with zero floating-point assertions.
+In accordance with transparent scholarly provenance standards, the research, proof engineering, exact rational interval certifiers, hostile adversarial audits, and Lean~4.36.0 formalization presented in this work were conducted by Jonas Hertner in structured collaboration with AI-assisted mathematical reasoning and formal-verification tools. Every Lean~4.36.0 theorem in \code{subset-\allowbreak sum-\allowbreak product-\allowbreak fourier-\allowbreak lsf-\allowbreak lean} (\code{v1.0.0}, \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) is independently machine-checked by the Lean~4.36.0 kernel against standard foundational axioms only, and every rational certificate and algorithmic reduction outside Lean was subjected to independent adversarial mathematical audit and verified by deterministic exact-\code{Fraction} and end-to-end Python test suites with zero floating-point assertions.
 
 % ============================================================================
 \begin{thebibliography}{99}
@@ -1081,11 +1081,6 @@ R.~Bellman.
 \newblock \emph{Dynamic Programming}.
 \newblock Princeton University Press, 1957.
 
-\bibitem{Chan2018}
-T.~M.~Chan.
-\newblock Approximation schemes for 0-1 knapsack.
-\newblock In \emph{Proceedings of SOSA 2018}, pages 5:1--5:12, 2018.
-
 \bibitem{ChenTell2021}
 L.~Chen and R.~Tell.
 \newblock Hardness vs randomness, revised: Uniform, non-black-box, and instance-wise.
@@ -1104,7 +1099,12 @@ N.~Howgrave-Graham and A.~Joux.
 \bibitem{Kapila2026}
 A.~Kapila.
 \newblock Improved worst-case Subset Sum in $O^*(2^{0.4877 n})$ time.
-\newblock Preprint, \texttt{hexagon:2610.00261}, October~2026.
+\newblock Preprint, \code{hexagon:\allowbreak 2610.00261}, October~2026.
+
+\bibitem{KoiliarisXu2019}
+K.~Koiliaris and C.~Xu.
+\newblock Faster pseudopolynomial time algorithms for subset sum.
+\newblock \emph{ACM Transactions on Algorithms}, 15(3):40:1--40:20, 2019.
 
 \bibitem{Lawton1983}
 W.~M.~Lawton.
@@ -1114,7 +1114,7 @@ W.~M.~Lawton.
 \bibitem{Liu2026}
 Y.~Liu.
 \newblock Deterministic space $O(2^{0.18103 n})$ for worst-case Subset Sum.
-\newblock Preprint, \texttt{hexagon:2612.00474}, December~2026.
+\newblock Preprint, \code{hexagon:\allowbreak 2612.00474}, December~2026.
 
 \bibitem{MNPW2019}
 M.~Mucha, J.~Nederlof, J.~Pawlewicz, and K.~W\k{e}grzycki.
@@ -1138,7 +1138,7 @@ OpenAI.
 
 \bibitem{RandolphWegrzycki2026}
 T.~Randolph and K.~W\k{e}grzycki.
-\newblock Improved algorithms for Equal-Subset-Sum via collision balancing.
+\newblock Beating Meet-in-the-Middle for Subset Balancing Problems.
 \newblock In \emph{Proceedings of STOC 2026}, 2026.
 
 \bibitem{SchroeppelShamir1981}
@@ -1159,12 +1159,12 @@ C.~J.~Smyth.
 \bibitem{Voitle2026a}
 J.~Voitle.
 \newblock Pushing the Fourier-LSF frontier for worst-case binary Subset Sum.
-\newblock Preprint, \texttt{hexagon:2611.00178}, November~2026.
+\newblock Preprint, \code{hexagon:\allowbreak 2611.00178}, November~2026.
 
 \bibitem{Voitle2026b}
 J.~Voitle.
 \newblock Worst-case Subset Sum in $O_c(2^{0.48758 n})$ time.
-\newblock Preprint, \texttt{hexagon:2611.00558}, November~2026.
+\newblock Preprint, \code{hexagon:\allowbreak 2611.00558}, November~2026.
 
 \bibitem{Watson1944}
 G.~N.~Watson.
@@ -1172,9 +1172,9 @@ G.~N.~Watson.
 \newblock Cambridge University Press, 2nd edition, 1944.
 
 \bibitem{YamanoShibuya2026}
-K.~Yamano and T.~Shibuya.
-\newblock Equal-Subset-Sum in $O^*(1.6994^n)$ time.
-\newblock Preprint, July~2026.
+R.~Yamano and T.~Shibuya.
+\newblock Faster Exact Algorithms for Equal-Subset-Sum.
+\newblock Preprint, \code{arXiv:\allowbreak 2607.09289}, July~2026.
 
 \end{thebibliography}
 
