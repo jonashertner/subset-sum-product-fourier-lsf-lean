@@ -64,7 +64,7 @@
 Locality-Sensitive Filtering for Subset Product,\\
 $q$-Ary Optimization, Lean~4, and Mahler Barriers}}
 
-\author{Jonas Hertner}
+\author{Jonas Hertner\\{\small Independent researcher, Zurich, Switzerland}\\{\small\href{mailto:jonashertner@pm.me}{\texttt{jonashertner@pm.me}}}}
 \date{7~December~2026}
 
 \begin{document}
@@ -72,7 +72,7 @@ $q$-Ary Optimization, Lean~4, and Mahler Barriers}}
 \maketitle
 
 \begin{abstract}
-Fourier locality-sensitive filtering (Fourier-LSF) broke the $2^{n/2}$ barrier for binary Subset Sum in $O_c(2^{0.48996 n})$ time (OpenAI~[138]), followed by binary advances by Kapila ($0.4877 n$), Voitle ($0.48758 n$), and Liu (space $2^{0.18103 n}$). We advance Fourier-LSF \emph{beyond} binary Subset Sum on five fronts: (1)~An end-to-end Lean~4.36.0 formalization (27~modules, 26{,}790~LOC, standard axioms only, \texttt{v1.0.0} at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) of the functional specifications and work meters for randomized $O_c(2^{0.48885 n})$ Subset Sum and factoring-free Exact Subset Product, plus a formalized Sanov barrier ($\tau \ge 0.4798$). (2)~Exact-\texttt{Fraction}-certified asymmetric filters and a zero-carry $d$-dim coordinate-split engine solving $d$-dim Interval Subset Sum, Multidimensional 0-1 Knapsack, Number Partitioning, and $k$-Cardinality Max-Subset-Sum in $O(2^{0.47365 n})$ at $2^{0.5 n}$ and $O(2^{0.49996 n})$ up to $2^{0.53075 n}$, plus self-contained factoring-free Subset Product in $O_c(2^{0.48882 n})$. (3)~Correlated 0-1 Knapsack ($v_i = p w_i + d_i$, $n^c$-bit $p, d_i$, $W \le 2^{0.5 n}$, $|\Sigma(d)| \le 2^{0.0130 n}$) in $O_c(2^{0.49925 n})$, and randomness collapse for zero-alias bounded-sum algorithms to $O(n \log n)$ bits. (4)~An exact $O(y^2)$ Parseval strip enclosure and zero-histogram alias extractor beating $q^{n/2}$ on all $n^c$-bit $q$-ary Subset Sum ($q=3$: $O_c(1.71369^n)$, including $t \neq 0$ signed Subset Sum; $q=4$: $O_c(1.96490^n)$, beating $2n$-bit Voitle; $q=5$: $O_c(2.18246^n)$), plus $O(1.66943^n)$ and $O(1.69579^n)$ for bounded-sum Equal-Subset-Sum. (5)~Universal $K$-way Sanov, $K = 2$ uniqueness, derandomization, $P_{\mathrm{pair\text{-}heavy}}$, Smyth 3-element dichotomy, and all-$k \ge 3$ $k$-Way Partitioning Mahler barriers ($m_0^{(k)} > \frac{1}{2}\log_2 k$).
+Fourier locality-sensitive filtering (Fourier-LSF) broke the $2^{n/2}$ barrier for binary Subset Sum in $O_c(2^{0.48996 n})$ time (OpenAI~[138]), followed by binary advances by Kapila ($0.4877 n$), Voitle ($0.48758 n$), and Liu (space $2^{0.18103 n}$). We advance Fourier-LSF \emph{beyond} binary Subset Sum on five fronts: (1)~An end-to-end Lean~4.36.0 formalization (27~modules, 26{,}790~LOC, standard axioms only, \texttt{v1.0.2} at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) of the functional specifications and work meters for randomized $O_c(2^{0.48885 n})$ Subset Sum and factoring-free Exact Subset Product, plus a formalized Sanov barrier ($\tau \ge 0.4798$). (2)~Exact-\texttt{Fraction}-certified asymmetric filters and a zero-carry $d$-dim coordinate-split engine solving $d$-dim Interval Subset Sum, Multidimensional 0-1 Knapsack, Number Partitioning, and $k$-Cardinality Max-Subset-Sum in $O(2^{0.47365 n})$ at $2^{0.5 n}$ and $O(2^{0.49996 n})$ up to $2^{0.53075 n}$, plus self-contained factoring-free Subset Product in $O_c(2^{0.48882 n})$. (3)~Correlated 0-1 Knapsack ($v_i = p w_i + d_i$, $n^c$-bit $p, d_i$, $W \le 2^{0.5 n}$, $|\Sigma(d)| \le 2^{0.0130 n}$) in $O_c(2^{0.49925 n})$, and randomness collapse for zero-alias bounded-sum algorithms to $O(n \log n)$ bits. (4)~An exact $O(y^2)$ Parseval strip enclosure and zero-histogram alias extractor beating $q^{n/2}$ on all $n^c$-bit $q$-ary Subset Sum ($q=3$: $O_c(1.71369^n)$, including $t \neq 0$ signed Subset Sum; $q=4$: $O_c(1.96490^n)$, beating $2n$-bit Voitle; $q=5$: $O_c(2.18246^n)$), plus $O(1.66943^n)$ and $O(1.69579^n)$ for bounded-sum Equal-Subset-Sum. (5)~Universal $K$-way Sanov, $K = 2$ uniqueness, derandomization, $P_{\mathrm{pair\text{-}heavy}}$, Smyth 3-element dichotomy, and all-$k \ge 3$ $k$-Way Partitioning Mahler barriers ($m_0^{(k)} > \frac{1}{2}\log_2 k$).
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification.} 68Q25, 68W20, 68W40, 11Y16, 11R06, 68V20.\\
@@ -89,7 +89,7 @@ Immediately following~\cite{OpenAI138}, single-coordinate worst-case binary Subs
 
 This paper does \emph{not} claim to beat Voitle's $0.48758 n$ for generic single-coordinate binary Subset Sum, nor Yamano and Shibuya's $1.6994^n$ for arbitrary-bit $t = 0$ Equal-Subset-Sum. Indeed, our barrier theorems quantify precisely why filter design alone cannot push generic binary Subset Sum past $\approx 0.48755 n$ (or past $0.479859 n$ under any explicit-alias scheme), and why arbitrary-bit $t = 0$ Equal-Subset-Sum sits below the $q = 3$ Fourier-LSF + alias floor ($1.70761^n$). Instead, we establish what Fourier-LSF \emph{can} and \emph{cannot} achieve across six foundational directions beyond single-coordinate binary Subset Sum:
 \begin{enumerate}[leftmargin=*,nosep,topsep=3pt]
-  \item \emph{Can worst-case sub-$2^{n/2}$ Subset Sum and factoring-free Exact Subset Product be formally verified end-to-end in a proof assistant with zero unverified axioms?} (Yes: Section~\ref{sec:lean}, 27 Lean~4.36.0 modules, 26{,}790~LOC, $O_c(2^{0.48885 n})$, with transparent functional-specification and work-meter semantics, publicly released at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}, tag \code{v1.0.0}.)
+  \item \emph{Can worst-case sub-$2^{n/2}$ Subset Sum and factoring-free Exact Subset Product be formally verified end-to-end in a proof assistant with zero unverified axioms?} (Yes: Section~\ref{sec:lean}, 27 Lean~4.36.0 modules, 26{,}790~LOC, $O_c(2^{0.48885 n})$, with transparent functional-specification and work-meter semantics, publicly released at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}, tag \code{v1.0.2}.)
   \item \emph{What is the optimal zero-alias Fourier-LSF frontier $\tau^*(\eta)$, and how far beyond $2^{0.5 n}$ can we solve constant-dimension optimization (Multidimensional 0-1 Knapsack, Interval Subset Sum, Exact Number Partitioning, $k$-Cardinality Max-Subset-Sum) and factoring-free Exact Subset Product?} (Sections~\ref{sec:asym-ddim} and~\ref{sec:product-knapsack}: exact-certified asymmetric filters reach $O(2^{0.47365 n})$ at $\eta = 0.500$, stay $< 2^{0.5 n}$ up to $\eta = 0.53075$, and solve self-contained factoring-free Exact Subset Product in $O_c(2^{0.48882 n})$.)
   \item \emph{Can we handle strongly correlated 0-1 Knapsack with arbitrary $n^c$-bit profit slacks $d_i$ and structured arbitrary-bit Max-Subset-Sum below $2^{0.5 n}$?} (Section~\ref{sec:product-knapsack}: \texttt{Cert~D2-Slack} achieves $O_c(2^{0.49925 n})$ for $|\Sigma(d)| \le 2^{0.0130 n}$, while the explicit $P_{\mathrm{pair\text{-}heavy}}$ adversary obstructs unrestricted arbitrary-bit Max-Subset-Sum.)
   \item \emph{Does Fourier-LSF extend natively beyond $\{0,1\}^n$ to $q$-ary Subset Sum, non-zero-target signed Subset Sum, and Equal-Subset-Sum?} (Section~\ref{sec:qary}: yes, beating $q^{n/2}$ for all arbitrary $n^c$-bit inputs through $q = 5$, beating $2n$-bit Voitle reduction at $q = 4$, giving the first $< 3^{n/2}$ worst-case algorithm for $t \neq 0$ signed Subset Sum, and beating Yamano--Shibuya's $1.6994^n$ for bounded-sum Equal-Subset-Sum up to $W \le 2^{0.820 n}$.)
@@ -921,7 +921,7 @@ Certifying $\Gamma(3/4) = \frac{4}{3}\int_0^\infty t^{3/4} e^{-t}\,dt \le 1.2264
 \label{sec:lean}
 % ============================================================================
 
-To establish an unconditional machine-checked anchor for the Fourier-LSF paradigm, we formalized the full mathematical proof and functional specification of randomized $O_c(2^{0.48885 n})$ worst-case binary Subset Sum and factoring-free Exact Subset Product, together with the explicit-alias Sanov barrier ($\tau \ge 0.4798$), in \textbf{Lean~4.36.0} in the public repository \code{subset-\allowbreak sum-\allowbreak product-\allowbreak fourier-\allowbreak lsf-\allowbreak lean} (release tag \code{v1.0.0}, available at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}).
+To establish an unconditional machine-checked anchor for the Fourier-LSF paradigm, we formalized the full mathematical proof and functional specification of randomized $O_c(2^{0.48885 n})$ worst-case binary Subset Sum and factoring-free Exact Subset Product, together with the explicit-alias Sanov barrier ($\tau \ge 0.4798$), in \textbf{Lean~4.36.0} in the public repository \code{subset-\allowbreak sum-\allowbreak product-\allowbreak fourier-\allowbreak lsf-\allowbreak lean} (release tag \code{v1.0.2}, available at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}).
 
 \subsection{Architectural Overview and Pure-Kernel Hygiene}
 \label{subsec:lean-arch}
@@ -993,7 +993,7 @@ In accordance with rigorous formal-verification standards, we state clearly what
 
 \begin{table}[htbp]
 \centering
-\caption{Phase-by-phase audit of the Lean~4.36.0 functional specification, explicit work meter, and word-RAM realization assumptions in \code{subset-sum-product-fourier-lsf-lean} (\code{v1.0.0}).}
+\caption{Phase-by-phase audit of the Lean~4.36.0 functional specification, explicit work meter, and word-RAM realization assumptions in \code{subset-sum-product-fourier-lsf-lean} (\code{v1.0.2}).}
 \label{tab:lean-ram}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -1020,11 +1020,11 @@ Two additional quantitative scope notes are essential:
 \subsection{Complete Verification Provenance Map (Lean~4 vs.\ Exact-\texorpdfstring{\code{Fraction}}{Fraction} vs.\ End-to-End Suites)}
 \label{subsec:artifact-map}
 
-Table~\ref{tab:provenance} maps every technical artifact of this paper (archived in the companion release \code{v1.0.0} at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) to its exact verification script or Lean package, runtime, and verification tier.
+Table~\ref{tab:provenance} maps every technical artifact of this paper (archived in the companion release \code{v1.0.2} at \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) to its exact verification script or Lean package, runtime, and verification tier.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete verification artifact map distinguishing pure-kernel Lean~4.36.0 proofs, 100\% exact \code{fractions.Fraction} / 80-bit dyadic-integer Python certifiers (zero floating-point assertions), and end-to-end small-$n$ algorithmic verification suites (all 10 scripts in \code{scripts/} of \code{subset-sum-product-fourier-lsf-lean} \code{v1.0.0}).}
+\caption{Complete verification artifact map distinguishing pure-kernel Lean~4.36.0 proofs, 100\% exact \code{fractions.Fraction} / 80-bit dyadic-integer Python certifiers (zero floating-point assertions), and end-to-end small-$n$ algorithmic verification suites (all 10 scripts in \code{scripts/} of \code{subset-sum-product-fourier-lsf-lean} \code{v1.0.2}).}
 \label{tab:provenance}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -1061,7 +1061,7 @@ Our positive theorems and obstruction barriers sharpen five concrete open proble
 \end{enumerate}
 
 \paragraph{AI-Collaboration Provenance and Acknowledgments.}
-In accordance with transparent scholarly provenance standards, the research, proof engineering, exact rational interval certifiers, hostile adversarial audits, and Lean~4.36.0 formalization presented in this work were conducted by Jonas Hertner in structured collaboration with AI-assisted mathematical reasoning and formal-verification tools. Every Lean~4.36.0 theorem in \code{subset-\allowbreak sum-\allowbreak product-\allowbreak fourier-\allowbreak lsf-\allowbreak lean} (\code{v1.0.0}, \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) is independently machine-checked by the Lean~4.36.0 kernel against standard foundational axioms only, and every rational certificate and algorithmic reduction outside Lean was subjected to independent adversarial mathematical audit and verified by deterministic exact-\code{Fraction} and end-to-end Python test suites with zero floating-point assertions.
+In accordance with transparent scholarly provenance standards, the research, proof engineering, exact rational interval certifiers, hostile adversarial audits, and Lean~4.36.0 formalization presented in this work were conducted by Jonas Hertner in structured collaboration with AI-assisted mathematical reasoning and formal-verification tools. Every Lean~4.36.0 theorem in \code{subset-\allowbreak sum-\allowbreak product-\allowbreak fourier-\allowbreak lsf-\allowbreak lean} (\code{v1.0.2}, \url{https://github.com/jonashertner/subset-sum-product-fourier-lsf-lean}) is independently machine-checked by the Lean~4.36.0 kernel against standard foundational axioms only, and every rational certificate and algorithmic reduction outside Lean was subjected to independent adversarial mathematical audit and verified by deterministic exact-\code{Fraction} and end-to-end Python test suites with zero floating-point assertions.
 
 % ============================================================================
 \begin{thebibliography}{99}
