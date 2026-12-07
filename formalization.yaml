@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.subset_sum_product_0488"
+  description: "End-to-end 27-module Lean 4 formalization under standard axioms (zero sorry, zero native_decide, zero megatheorems) breaking 2^(0.49 * n) to O*(2^(0.48885 * n)) for both Worst-Case Subset Sum and Worst-Case Exact Subset Product (with zero integer factoring of inputs or target), featuring literal single-joint-product finite-probability-space randomized decision procedures (`subsetSumDecider`, `subsetProductDecider`) with deterministic hard work-budget cutoffs (`<= C * 2^(0.48885 * n)` on every coin tuple) and worst-case every-input correctness probability `>= 5 / 6` (both YES and NO instances), alongside pure kernel-`decide` Boxcar-10 (`kappa = 1.0340`) quadrature certificates (Cert B `0.48885 n` and Cert A `0.48956 n`), biased `beta = 14 / 37` alias extraction, sharpened Lemma 5.2, rational-cleared multiplicative discrepancy exclusion, and the standalone information-theoretic Sanov lower bound (`tau <= 0.4798`) for 2-way LSF explicit-alias designs."
+  authors:
+    - "Jonas Hertner"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Breaking 2^(0.49n) for Worst-Case Subset Sum and Exact Subset Product (Zero Integer Factoring) via Boxcar-10 Filtering, Biased Alias Extraction, and an Explicit-Alias Sanov Barrier"
+    authors:
+      - "Jonas Hertner"
+    id: "subset-sum-product-0488"
+    type: "other"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    license_url: "https://www.apache.org/licenses/LICENSE-2.0"
+    author_endorsement: "participated"
+    year: 2026
+    source_category: "other"
+    note: "Original proofs and end-to-end randomized algorithm formalization first presented here. Strictly beats 2^(0.49 * n) down to O*(2^(0.48885 * n)) on a single non-dependent finite joint product probability space for both Worst-Case Subset Sum and Worst-Case Exact Subset Product (zero integer factoring of inputs a_i or target t) via: (1) MVV isolation, (2) unified commutative-monoid permutation martingale deficiency and early-abort DP, (3) dyadic prime selection, Las Vegas primitive-root search, and BSGS discrete logs in (ZMod P)*, (4) hard-capped biased beta = 14/37 alias extraction with rational-cleared multiplicative discrepancy exclusion and sharpened Lemma 5.2, (5) hard-capped Boxcar-10 (kappa = 1.0340) Fourier checksum estimation with pure kernel-decide finite-circle moment bounds and exact alias cancellation, and (6) the companion explicit-alias Sanov lower bound certifying tau > 0.4798 for all 2-way LSF filtering schemes obeying eta >= 1 - tau."
+
+classification:
+  arxiv:
+    - "cs.DS"
+    - "cs.CC"
+    - "math.NT"
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity"
+
+status:
+  scope: "Complete end-to-end 27-module Lean 4 formalization under standard axioms (zero sorry, zero native_decide, zero megatheorems): literal finite-probability-space randomized decision algorithms `subsetSumDecider` and `subsetProductDecider` (never inspecting the ground-truth solution predicates, zero integer factoring of `a_i` or `t`) with deterministic every-execution work bounds `<= C * 2^(0.48885 * n)` and every-input worst-case correctness probability `>= 5 / 6` on single non-dependent joint product spaces (`SubsetSumCoins n`, `SubsetProductCoins n`), pure kernel-decide Boxcar-10 Cert B (`0.48885 n`) and Cert A (`0.48956 n`) analytic and finite-circle quadrature certificates, and the standalone information-theoretic Sanov lower bound (`tau <= 0.4798`) for 2-way LSF explicit-alias designs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.subset_sum_product_0488.subsetSumDecider_worstCase_work"
+      file: "Papers/subset_sum_product_0488/EndToEndSubsetSum.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.subsetSumDecider_correct_prob_ge"
+      file: "Papers/subset_sum_product_0488/EndToEndSubsetSum.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.endToEnd_worstCase_subsetSum_048885"
+      file: "Papers/subset_sum_product_0488/EndToEndSubsetSum.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.subsetProductDecider_worstCase_work"
+      file: "Papers/subset_sum_product_0488/EndToEndSubsetProduct.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.subsetProductDecider_correct_prob_ge"
+      file: "Papers/subset_sum_product_0488/EndToEndSubsetProduct.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.endToEnd_worstCase_subsetProduct_048885_noFactoring"
+      file: "Papers/subset_sum_product_0488/EndToEndSubsetProduct.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.checksumAlg_spec"
+      file: "Papers/subset_sum_product_0488/ChecksumAlgorithm.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.boxcar10_prop_3_1_certB"
+      file: "Papers/subset_sum_product_0488/BoxcarCertificate.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.boxcar10_finite_circle_lemma_3_2_certB"
+      file: "Papers/subset_sum_product_0488/BoxcarFiniteCircle.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.boxcar10_finite_circle_lemma_3_2_certA"
+      file: "Papers/subset_sum_product_0488/BoxcarFiniteCircle.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.explicit_alias_sanov_barrier"
+      file: "Papers/subset_sum_product_0488/SanovBarrier.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.explicit_alias_sanov_barrier_twoWayLSF"
+      file: "Papers/subset_sum_product_0488/MainAssembly.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.worstCase_subsetSum_048885"
+      file: "Papers/subset_sum_product_0488/MainAssembly.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.worstCase_subsetProduct_048885_noFactoring"
+      file: "Papers/subset_sum_product_0488/MainAssembly.lean"
+      sorry_count: 0
+    - declaration: "Papers.subset_sum_product_0488.worstCase_subsetSum_certA_048956"
+      file: "Papers/subset_sum_product_0488/MainAssembly.lean"
+      sorry_count: 0
+
+review:
+  status: "author-verified"

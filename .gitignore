@@ -1,0 +1,35 @@
+# Lake build artifacts and dependency checkouts
+.lake/
+/.lake/
+build/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.trace
+*.hash
+*.tmp
+*.c
+
+# OS and Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local scratch and disallowed files
+/.source/
+/source/
+PROGRESS.md
+Papers/*/PROGRESS.md
+ERRATA*.md
+Papers/*/ERRATA*.md
